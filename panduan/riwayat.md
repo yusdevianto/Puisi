@@ -11,6 +11,7 @@
 | 05 | Kenangan yang Tak Bisa Kubawa Pulang | Piano 2, Untuk Ivanka | 4 | Gadis berbaret pink, laki-laki berkacamata |
 | 06 | Kekasih yang Tak Boleh Dikenal Dunia | Rotasi 3, Badai | 4 | Gadis berbandana kuning, laki-laki mantel krem syal pink |
 | 07 | Rumah yang Sering Kita Lupa Syukuri | Piano 2, Untuk Ivanka | 4 | Istri rambut bob gaun kuning, suami berkumis hoodie pink, anak perempuan berkuncir, anak laki-laki ikal, kucing kuning |
+| 08 | Ternyata Aku Salah Memercayaimu (gaya **Senja**) | Piano 7, Prelude Duka (pilihan pemilik) | 3 | Gadis kuncir kuda pita pink sweter kuning rok merah, laki-laki ikal hoodie biru, perempuan lain rambut cokelat sweter ungu |
 
 ## Catatan
 

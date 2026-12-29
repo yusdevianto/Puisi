@@ -1,0 +1,19 @@
+{
+  "judul": "Ternyata Aku Salah Memercayaimu",
+  "gaya": "senja",
+  "musik": "Piano 7: Prelude Duka (Bach BWV 853, Carlos Gardels, domain publik)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": { "musik": 0.66, "ambang": 0.06, "rasio": 2, "geser": 0.6 },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-ternyata-ada-perempuan-lain.mp4", "potret": true, "c0": 74.8, "c1": 121.15, "lim": 121.15, "suaraSampai": 121.1, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-hari-ini-aku-ingin-berhenti.mp4", "potret": true, "c0": 175.15, "c1": 218.45, "lim": 218.45, "suaraSampai": 218.4, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "cuplikan-3-aku-pernah-memercayaimu.mp4", "potret": true, "c0": 230.8, "c1": 281, "lim": null, "suaraSampai": 276.4, "audio": "audio/c3.m4a" },
+    { "id": "utuh", "file": "ternyata-aku-salah-memercayaimu-utuh.mp4", "potret": false, "c0": 0, "c1": 281, "lim": null, "suaraSampai": 276.4, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-portrait.jpg",
+    "c2": "thumbnail-cuplikan-2-portrait.jpg",
+    "c3": "thumbnail-cuplikan-3-portrait.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

@@ -34,6 +34,7 @@ npm run adegan -- 07 landscape nama  lihat satu adegan
 npm run thumbnail -- 07              thumbnail
 npm run baru -- 08-judul rekaman.wav "Judul"
 npm run senja                        pratinjau gaya Senja
+npm run lukis -- 08                  lukis lapisan cat air (khusus puisi Senja)
 npm run campur -- 08                 campur suara dan musik
 python alat/teks/waktu_kata.py 08    waktu tiap kata dari rekaman
 ```
