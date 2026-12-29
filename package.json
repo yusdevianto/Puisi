@@ -11,7 +11,8 @@
     "adegan": "node alat/adegan.js",
     "thumbnail": "node alat/thumbnail.js",
     "campur": "node alat/campur.js",
-    "baru": "node alat/baru.js"
+    "baru": "node alat/baru.js",
+    "senja": "node alat/senja.js"
   },
   "engines": { "node": ">=20" },
   "dependencies": {

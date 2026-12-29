@@ -2,6 +2,8 @@
 
 Repo ini membuat video ilustrasi dari rekaman pembacaan puisi. Pemiliknya menulis dalam bahasa Indonesia: **balas dalam bahasa Indonesia yang sederhana**, dan jangan minta pemilik mengerjakan hal teknis yang bisa kamu kerjakan sendiri.
 
+**Ada dua gaya, dipilih pemilik dengan menyebut namanya:** gaya pertama **Warna** (`panduan/gaya.md`) dan gaya kedua **Senja** (`panduan/gaya-senja.md`). Bila tidak disebut, pakai Warna. Batas 3 warna hanya untuk Warna.
+
 Sebelum mengerjakan puisi baru, baca berurutan:
 
 1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik
@@ -31,6 +33,7 @@ npm run lembar -- 07 potret          lembar kontak, WAJIB dilihat sebelum render
 npm run adegan -- 07 landscape nama  lihat satu adegan
 npm run thumbnail -- 07              thumbnail
 npm run baru -- 08-judul rekaman.wav "Judul"
+npm run senja                        pratinjau gaya Senja
 npm run campur -- 08                 campur suara dan musik
 python alat/teks/waktu_kata.py 08    waktu tiap kata dari rekaman
 ```
