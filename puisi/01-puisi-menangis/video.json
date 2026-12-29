@@ -1,0 +1,23 @@
+{
+  "judul": "Puisi Menangis",
+  "musik": "Piano buatan sendiri (sintesis, versi awal)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.6,
+    "ambang": 0.05,
+    "rasio": 2.2,
+    "geser": 0
+  },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-aku-juga-bisa-lelah.mp4", "potret": true, "c0": 190.35, "c1": 257, "lim": 255.45, "suaraSampai": 255.45, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-pantas-dicintai.mp4", "potret": true, "c0": 295.3, "c1": 362.6, "lim": 361.2, "suaraSampai": 361.2, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "cuplikan-3-seandainya-waktu-kembali.mp4", "potret": true, "c0": 394.45, "c1": 463.5, "lim": 463.5, "suaraSampai": 463.5, "audio": "audio/c3.m4a" },
+    { "id": "utuh", "file": "puisi-menangis-utuh-landscape.mp4", "potret": false, "c0": 0, "c1": 463.5, "lim": 0, "suaraSampai": 463.5, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-aku-juga-bisa-lelah.jpg",
+    "c2": "thumbnail-cuplikan-2-kamu-pantas-dicintai.jpg",
+    "c3": "thumbnail-cuplikan-3-seandainya-waktu-kembali.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "judul": "Kekasih yang Tak Boleh Dikenal Dunia",
+  "musik": "Rotasi 3: Badai (VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 3.0
+  },
+  "video": [
+    { "id": "c1", "file": "Cuplikan-1-Bisa-Menjadi-Kita.mp4", "potret": true, "c0": 2.95, "c1": 47.1, "lim": 47.1, "suaraSampai": 46.35, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "Cuplikan-2-Aku-Harus-Belajar-Tersenyum.mp4", "potret": true, "c0": 95.25, "c1": 141.3, "lim": 141.3, "suaraSampai": 140.7, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "Cuplikan-3-Dicintai-Tanpa-Sembunyi.mp4", "potret": true, "c0": 210.2, "c1": 242.5, "lim": 242.5, "suaraSampai": 241.85, "audio": "audio/c3.m4a" },
+    { "id": "c4", "file": "Cuplikan-4-Tanpa-Boleh-Kamu-Akui.mp4", "potret": true, "c0": 242.45, "c1": 299, "lim": null, "suaraSampai": 294.9, "audio": "audio/c4.m4a" },
+    { "id": "utuh", "file": "Kekasih-Yang-Tak-Boleh-Dikenal-Dunia-Utuh-Landscape.mp4", "potret": false, "c0": 0, "c1": 299, "lim": null, "suaraSampai": 294.9, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-kubisikkan.jpg",
+    "c2": "thumbnail-cuplikan-2-tersenyum.jpg",
+    "c3": "thumbnail-cuplikan-3-tanpa-sembunyi.jpg",
+    "c4": "thumbnail-cuplikan-4-tanpa-diakui.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

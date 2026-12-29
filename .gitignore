@@ -1,0 +1,11 @@
+node_modules/
+hasil/
+.venv/
+__pycache__/
+alat/musik/smp/*.wav
+alat/musik/smp/*.tmp
+alat/teks/model/
+puisi/*/musik.wav
+puisi/*/mus0.wav
+puisi/*/audio/*.wav
+.claude/settings.local.json

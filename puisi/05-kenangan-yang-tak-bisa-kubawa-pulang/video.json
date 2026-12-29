@@ -1,0 +1,25 @@
+{
+  "judul": "Kenangan yang Tak Bisa Kubawa Pulang",
+  "musik": "Piano 2: Untuk Ivanka (Ondrosik, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0
+  },
+  "video": [
+    { "id": "c1", "file": "Cuplikan-1-Ada-Orang-Yang-Datang.mp4", "potret": true, "c0": 5.95, "c1": 58.2, "lim": 57.9, "suaraSampai": 57, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "Cuplikan-2-Kamu-Tidak-Lagi-Ada-Di-Sana.mp4", "potret": true, "c0": 58, "c1": 115.3, "lim": 115, "suaraSampai": 114.4, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "Cuplikan-3-Mencintai-Tidak-Harus-Memiliki.mp4", "potret": true, "c0": 187.95, "c1": 234.4, "lim": 233.5, "suaraSampai": 233.3, "audio": "audio/c3.m4a" },
+    { "id": "c4", "file": "Cuplikan-4-Tetap-Hidup-Di-Dalam-Kenangan.mp4", "potret": true, "c0": 233.55, "c1": 290, "lim": 0, "suaraSampai": 287.2, "audio": "audio/c4.m4a" },
+    { "id": "utuh", "file": "Kenangan-Yang-Tak-Bisa-Kubawa-Pulang-Utuh-Landscape.mp4", "potret": false, "c0": 0, "c1": 290, "lim": 0, "suaraSampai": 287.2, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-genggam.jpg",
+    "c2": "thumbnail-cuplikan-2-kamu-tidak-lagi-ada-di-sana.jpg",
+    "c3": "thumbnail-cuplikan-3-tidak-harus-memiliki.jpg",
+    "c4": "thumbnail-cuplikan-4-hidup-di-dalam-kenangan.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

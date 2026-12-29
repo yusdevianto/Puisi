@@ -1,0 +1,45 @@
+# PUISI: panduan untuk Claude
+
+Repo ini membuat video ilustrasi dari rekaman pembacaan puisi. Pemiliknya menulis dalam bahasa Indonesia: **balas dalam bahasa Indonesia yang sederhana**, dan jangan minta pemilik mengerjakan hal teknis yang bisa kamu kerjakan sendiri.
+
+Sebelum mengerjakan puisi baru, baca berurutan:
+
+1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik
+2. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
+3. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
+4. `panduan/musik.md`: daftar musik, lisensi, dan giliran
+5. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
+
+## Aturan yang paling sering terlupa
+
+- Ilustrasi 2D hanya memakai **kuning, biru, pink** (palet di `base.js`). Lihat `panduan/contoh-gaya.png`.
+- **Jangan ada judul** di atas video dan jangan ada kartu judul pembuka.
+- Gambar berganti setelah kalimat selesai, **maksimal 7 detik**, dan isinya pas dengan kalimat yang dibacakan.
+- **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
+- Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.
+- Thumbnail dibuat sekaligus dengan videonya: satu untuk tiap video.
+- Kirim tiap video begitu jadi, jangan ditahan sampai semuanya selesai.
+- Puisi karya penyair lain harus memuat kredit "Puisi karya ...".
+- Rekaman suara diproses di komputer ini, tidak diunggah ke layanan lain.
+
+## Perintah
+
+```
+npm run cek                          pastikan komputer ini menggambar sama dengan aslinya
+npm run render -- 07 [c1 utuh]       render video ke hasil/
+npm run lembar -- 07 potret          lembar kontak, WAJIB dilihat sebelum render
+npm run adegan -- 07 landscape nama  lihat satu adegan
+npm run thumbnail -- 07              thumbnail
+npm run baru -- 08-judul rekaman.wav "Judul"
+npm run campur -- 08                 campur suara dan musik
+python alat/teks/waktu_kata.py 08    waktu tiap kata dari rekaman
+```
+
+Di Windows, bila `.venv` ada, pakai `.venv\Scripts\python`.
+
+## Menjaga hasil tetap sama
+
+- Jangan menaikkan versi di `package.json`, `package-lock.json`, atau `requirements.txt` tanpa diminta. Browser yang dipakai harus Chromium bawaan Playwright, bukan Chrome yang terpasang di komputer.
+- Jangan mengubah file puisi yang sudah jadi kecuali pemilik minta. Bila diubah, jalankan `npm run cek -- buat`.
+- Setelah puisi baru selesai: perbarui `panduan/riwayat.md`, jalankan `npm run cek -- buat`, lalu commit. Pastikan `git status` tidak memuat file video.
+- File video tidak masuk repo (GitHub menolak file di atas 100 MB); hasilnya ada di `hasil/`.

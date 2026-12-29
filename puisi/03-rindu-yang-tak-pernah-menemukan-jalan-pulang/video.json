@@ -1,0 +1,17 @@
+{
+  "judul": "Rindu yang Tak Pernah Menemukan Jalan Pulang",
+  "musik": "Rotasi 2: Embun (VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0
+  },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-rindu-memang-aneh.mp4", "potret": true, "c0": 43, "c1": 99.2, "lim": 99.15, "suaraSampai": 99.15, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-rindu-begitu-menyakitkan.mp4", "potret": true, "c0": 152.45, "c1": 206, "lim": 205.9, "suaraSampai": 205.9, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "cuplikan-3-waktu-tidak-mengizinkan.mp4", "potret": true, "c0": 289, "c1": 354.95, "lim": 0, "suaraSampai": 353.4, "audio": "audio/c3.m4a" },
+    { "id": "utuh", "file": "rindu-yang-tak-pernah-menemukan-jalan-pulang-utuh-landscape.mp4", "potret": false, "c0": 0, "c1": 354.95, "lim": 0, "suaraSampai": 353.4, "audio": "audio/utuh.m4a" }
+  ]
+}

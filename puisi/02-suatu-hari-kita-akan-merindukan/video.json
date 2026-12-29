@@ -1,0 +1,20 @@
+{
+  "judul": "Suatu Hari, Kita Akan Merindukan Hari Ini",
+  "musik": "Piano dan orkestra (VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.62,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0
+  },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-yang-paling-menyakitkan.mp4", "potret": true, "c0": 103.35, "c1": 171.95, "lim": 171.8, "suaraSampai": 171.8, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-jika-masih-ada-orang-tua.mp4", "potret": true, "c0": 217.55, "c1": 264.95, "lim": 264.6, "suaraSampai": 264.6, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "cuplikan-3-merindukan-hari-ini.mp4", "potret": true, "c0": 264.7, "c1": 331.6, "lim": 331.6, "suaraSampai": 331.6, "audio": "audio/c3.m4a" },
+    { "id": "utuh", "file": "suatu-hari-kita-akan-merindukan-utuh-landscape.mp4", "potret": false, "c0": 0, "c1": 331.6, "lim": 0, "suaraSampai": 331.6, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

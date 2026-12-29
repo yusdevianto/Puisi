@@ -1,0 +1,17 @@
+{
+  "judul": "Renungan Indah",
+  "penyair": "W.S. Rendra",
+  "musik": "Rotasi 1: Surat Terakhir (VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0
+  },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-hanyalah-titipan.mp4", "potret": true, "c0": 7, "c1": 69, "lim": 68.9, "suaraSampai": 68.9, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-hidup-dan-matiku.mp4", "potret": true, "c0": 122.2, "c1": 173, "lim": 0, "suaraSampai": 169.18, "audio": "audio/c2.m4a" },
+    { "id": "utuh", "file": "renungan-indah-utuh-landscape.mp4", "potret": false, "c0": 0, "c1": 173, "lim": 0, "suaraSampai": 169.18, "audio": "audio/utuh.m4a" }
+  ]
+}

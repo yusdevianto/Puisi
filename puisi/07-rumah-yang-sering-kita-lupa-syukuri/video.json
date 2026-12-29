@@ -1,0 +1,25 @@
+{
+  "judul": "Rumah yang Sering Kita Lupa Syukuri",
+  "musik": "Piano 2: Untuk Ivanka (Ondrosik, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0.6
+  },
+  "video": [
+    { "id": "c1", "file": "cuplikan-1-seseorang-di-samping-kita.mp4", "potret": true, "c0": 0, "c1": 52.55, "lim": 52.55, "suaraSampai": 52, "audio": "audio/c1.m4a" },
+    { "id": "c2", "file": "cuplikan-2-rumah-bukan-sekadar-bangunan.mp4", "potret": true, "c0": 135.4, "c1": 194.7, "lim": 194.7, "suaraSampai": 194.1, "audio": "audio/c2.m4a" },
+    { "id": "c3", "file": "cuplikan-3-lihat-orang-orang-di-rumahmu.mp4", "potret": true, "c0": 245.8, "c1": 296, "lim": 296, "suaraSampai": 295.85, "audio": "audio/c3.m4a" },
+    { "id": "c4", "file": "cuplikan-4-kebahagiaan-yang-sederhana.mp4", "potret": true, "c0": 329.05, "c1": 379.5, "lim": null, "suaraSampai": 375.1, "audio": "audio/c4.m4a" },
+    { "id": "utuh", "file": "rumah-yang-sering-kita-lupa-syukuri-utuh.mp4", "potret": false, "c0": 0, "c1": 379.5, "lim": null, "suaraSampai": 375.1, "audio": "audio/utuh.m4a" }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-portrait.jpg",
+    "c2": "thumbnail-cuplikan-2-portrait.jpg",
+    "c3": "thumbnail-cuplikan-3-portrait.jpg",
+    "c4": "thumbnail-cuplikan-4-portrait.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}
