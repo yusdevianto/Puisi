@@ -1,6 +1,6 @@
 # PUISI
 
-Pembuat video ilustrasi dari rekaman pembacaan puisi. Ada dua gaya gambar: **Warna** (2D datar kuning, biru, pink) dan **Senja** (cat air matahari terbenam). Semua dengan caption bergaya seni, kamera sinematik, dan musik bebas hak cipta.
+Pembuat video ilustrasi dari rekaman pembacaan puisi. Ada dua gaya gambar: **Warna** (2D datar kuning, biru, pink) dan **Senja** (cat air matahari terbenam). Semua dengan caption bergaya seni, kamera sinematik, musik, dan SFX bebas hak cipta. Sebuah mesin sutradara menyelaraskan semuanya dengan emosi puisi.
 
 Repo ini berisi semua bahan untuk sembilan puisi yang sudah jadi (kode gambar, naskah, rekaman suara, audio final, thumbnail), 12 pilihan musik, font, dan panduan supaya Claude di komputer mana pun bekerja dengan gaya yang sama.
 
@@ -60,12 +60,13 @@ Untuk puisi baru, buka folder ini di Claude Code dan kirim rekaman beserta naska
 |---|---|
 | `puisi/` | Satu folder per puisi: kode gambar, naskah, `video.json`, rekaman, audio final, thumbnail |
 | `musik/` | 7 piano sedih, 5 backsound rotasi, 3 pilihan awal |
+| `sfx/` | SFX siap pakai beserta sumber dan lisensinya |
 | `gaya/` | Mesin kedua gaya: kuas cat air, tokoh, latar, ekspresi, kamera |
-| `alat/` | Program render, thumbnail, campur suara, dan penyusun musik |
+| `alat/` | Program render, thumbnail, campur suara, dan penyusun musik, SFX, dan mesin sutradara |
 | `panduan/` | Aturan gaya, alur kerja, musik, dan riwayat |
 | `font/` | Lemonada (lisensi OFL) |
 | `arsip/` | Preview pertama dan dua video uji 5 detik |
 
 ## Hak cipta
 
-Musik dan sampel alat musik: CC0 atau domain publik (rincian di `panduan/musik.md`). Font Lemonada: SIL Open Font License. Puisi "Renungan Indah" karya W.S. Rendra masih dilindungi hak cipta, jadi sebaiknya repo ini tetap privat.
+Musik dan sampel alat musik: CC0 atau domain publik (rincian di `panduan/musik.md`). SFX: CC0 atau buatan sendiri (rincian di `sfx/sumber-dan-lisensi.md`). Font Lemonada: SIL Open Font License. Puisi "Renungan Indah" karya W.S. Rendra masih dilindungi hak cipta, jadi sebaiknya repo ini tetap privat.

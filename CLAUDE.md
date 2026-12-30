@@ -10,9 +10,11 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 2. `panduan/ekspresi-gerak.md`: ekspresi wajah dan gerak tokoh untuk kedua gaya, wajib dipakai supaya video tidak monoton
 3. `panduan/kamera.md`: 8 angle, 6 gerakan kamera, dan aturan variasinya untuk kedua gaya, wajib dipakai
 4. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
-5. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
-6. `panduan/musik.md`: daftar musik, lisensi, dan giliran
-7. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
+5. `panduan/sutradara.md`: mesin sutradara, satu pengatur untuk emosi, gambar, ekspresi, gerak, kamera, musik, dan SFX
+6. `panduan/sfx.md`: daftar SFX dan aturan memakainya
+7. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
+8. `panduan/musik.md`: daftar musik, lisensi, dan giliran
+9. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
 
 ## Aturan yang paling sering terlupa
 
@@ -22,6 +24,8 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 - **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
 - **Ekspresi dan gerak harus beragam**: minimal 10 ekspresi dan 5 jenis gerak per puisi, dan minimal sepertiga gambar bertokoh memakai gerak berurutan.
 - **Angle dan gerakan kamera harus beragam**: kode yang sama tidak berturut-turut, minimal 6 angle dan 4 gerakan per puisi, kalimat terkuat selalu gambar dekat. Angle digambar di adegannya, bukan hanya zoom.
+- **Puisi baru selalu lewat mesin sutradara** (`npm run sutradara -- 12 susun`). Hasilnya rancangan: betulkan seperti sutradara, jangan dipakai mentah.
+- **SFX wajib ada, sedikit tetapi tepat**: hanya bunyi yang tampak atau disebut, kiasan tidak dibunyikan harfiah, dan **samar** di belakang suara puisi dan musik (`campur.sfx` 0,6, jangan dinaikkan tanpa diminta). Hanya dari `sfx/` (bebas hak cipta).
 - Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.
 - Thumbnail dibuat sekaligus dengan videonya: satu untuk tiap video.
 - Kirim tiap video begitu jadi, jangan ditahan sampai semuanya selesai.
@@ -38,9 +42,10 @@ npm run lembar -- 07 potret          lembar kontak, WAJIB dilihat sebelum render
 npm run adegan -- 07 landscape nama  lihat satu adegan
 npm run thumbnail -- 07              thumbnail
 npm run baru -- 10-judul rekaman.wav "Judul" [warna|senja]
+npm run sutradara -- 12 [susun|periksa|papan|suara]   mesin sutradara; tanpa kata tambahan = yang belum beres
 npm run senja                        pratinjau gaya Senja
 npm run lukis -- 08                  lukis lapisan cat air (khusus puisi Senja)
-npm run campur -- 08                 campur suara dan musik
+npm run campur -- 08                 campur suara, musik, dan SFX
 python alat/teks/waktu_kata.py 08    waktu tiap kata dari rekaman
 ```
 
