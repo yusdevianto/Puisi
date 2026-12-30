@@ -35,6 +35,11 @@ Semua aturan ini berasal dari permintaan dan persetujuan pemilik proyek. Yang le
 - Naik turunnya mengikuti emosi kalimat, puncaknya di kalimat terkuat, dan mengecil saat ada suara.
 - Berganti di tiap puisi supaya tidak bosan. Daftar dan gilirannya ada di `musik.md`.
 
+## SFX
+
+- Puisi 12 ke atas memakai SFX yang mengikuti gambar dan kalimat, diatur mesin sutradara. Aturannya di `sfx.md` dan `sutradara.md`.
+- Bebas hak cipta, dan tidak pernah menutupi suara pembacaan.
+
 ## Paket hasil
 
 - 1 video utuh **landscape 1920x1080** dan beberapa cuplikan **portrait 1080x1920**, 30 fps.

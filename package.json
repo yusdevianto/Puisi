@@ -12,6 +12,7 @@
     "thumbnail": "node alat/thumbnail.js",
     "campur": "node alat/campur.js",
     "baru": "node alat/baru.js",
+    "sutradara": "node alat/sutradara.js",
     "senja": "node alat/senja.js",
     "lukis": "node alat/lukis.js"
   },

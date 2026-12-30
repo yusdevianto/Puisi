@@ -36,24 +36,27 @@ const p = baca('rencana.py'), a = p.indexOf('OFF='), z = p.indexOf('Z=[(round(')
 if (a < 0 || z < 0) U.gagal('rencana.py puisi 07 berubah bentuk');
 // Kedua gaya: kamera ditulis sebagai kode dan diperiksa variasinya oleh alat/kamera.py
 const zLine = "ASLI=Z\nZ=[(round(z[0]+(OFF if n else 0),2),z[1],kam(z[2]) if isinstance(z[2],str) else (z[2],{}),*z[3:]) for n,z in enumerate(Z)]";
-const pOut = p.slice(z).replace(/^END=.*$/m, 'END=60.0').replace(/^Z=\[\(round\(.*$/m, zLine).replace('json.dumps([z[0],z[1],{},z[2],', 'json.dumps([z[0],z[1],z[2][1],z[2][0],').trimEnd() + '\nlaporkan(ASLI,PUNCAK)\n';
+const pOut = p.slice(z).replace(/^END=.*$/m, 'END=60.0').replace(/^Z=\[\(round\(.*$/m, zLine).replace('json.dumps([z[0],z[1],{},z[2],', 'json.dumps([z[0],z[1],z[2][1],z[2][0],').trimEnd() + '\narahkan(ASLI,PUNCAK,MUSIK,OFF,END,K)\n';
 if (!pOut.includes('ASLI=Z') || !pOut.includes('z[2][1],z[2][0]')) U.gagal('rencana.py puisi ' + (sj ? '08' : '07') + ' berubah bentuk');
 tulis('rencana.py', p.slice(0, a).replace(/# OFF.*\r?\n$/, '') + `# OFF = jeda pembuka (detik); samakan dengan "geser" di video.json. Waktu di Z memakai waktu rekaman asli (belum digeser).
 OFF=0.6
 # TODO: isi satu baris per gambar sampai semua kata di kata.json terpakai, lalu set END (akhir video, sekitar 5 detik setelah kata terakhir).
 ${sj ? p.match(/^P\.update\(.*$/m)[0] + '\n' : ''}import os,sys;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','alat'))
-from kamera import kam,laporkan  # kode kamera dan aturan variasinya: panduan/kamera.md
+from kamera import kam  # kode kamera dan aturan variasinya: panduan/kamera.md
+from sutradara import arahkan  # memeriksa emosi, ekspresi, gerak, kamera, SFX, lalu menulis arahan.json: panduan/sutradara.md
 PUNCAK=[]  # nama adegan di kalimat terkuat; wajib gambar dekat (CU, ECU, DETAIL, atau TIGA)
+MUSIK='Embun'  # diisi "susun" menurut giliran di riwayat.md
 Z=[
-(0,'contoh','ORBIT,960,560','g',960,'${sj ? 'KI BB' : 'ML MR'}','T B','Kalimat pertama puisi / dengan kata *sorotan.*'),
+(0,'contoh','ORBIT,960,560','g',960,'${sj ? 'KI BB' : 'ML MR'}','T B','Kalimat pertama puisi / dengan kata *sorotan.*',{'emosi':'tenang','kuat':.3,'raut':'tenang','gerak':'diam','sfx':[],'gambar':''}),
 ]
 ` + pOut);
 const th = baca('thumb.js'), i = th.indexOf('const TH={'), j = th.indexOf('window.thumb=');
 tulis('thumb.js', th.slice(0, i) + `// Satu thumbnail per video. Contoh lengkap: puisi/07-*/thumb.js\nconst TH={\n${sj ? "async utuh(){await Promise.all(perlu('contoh').map(muat));TT=1.4;PR=.5;CM=[960,540,1.03];return adeganS('contoh')+ttl([['Judul',590,440,215,EM]],-4,590,400)}" : "utuh(){return full(P2)+ttl([['JUDUL',960,560,200,Y1]],'middle',-3,960,540)}"},\n};\n` + th.slice(j));
-tulis('video.json', JSON.stringify({ judul, gaya: sj ? 'senja' : 'warna', musik: '', rekaman: 'suara/rekaman.flac', campur: { musik: .66, ambang: .06, rasio: 2, geser: .6 }, video: [{ id: 'utuh', file: nama.slice(3) + '-utuh.mp4', potret: false, c0: 0, c1: 60, lim: null, suaraSampai: 55, audio: 'audio/utuh.wav' }], thumbnail: { utuh: 'thumbnail-utuh-landscape.jpg' } }, null, 2) + '\n');
+tulis('video.json', JSON.stringify({ judul, gaya: sj ? 'senja' : 'warna', musik: '', rekaman: 'suara/rekaman.flac', campur: { musik: .66, ambang: .06, rasio: 2, geser: .6, sfx: 1.2 }, video: [{ id: 'utuh', file: nama.slice(3) + '-utuh.mp4', potret: false, c0: 0, c1: 60, lim: null, suaraSampai: 55, audio: 'audio/utuh.wav' }], thumbnail: { utuh: 'thumbnail-utuh-landscape.jpg' } }, null, 2) + '\n');
 console.log(`Siap: puisi/${nama}
 Berikutnya:
   1. Tulis naskah ke puisi/${nama}/naskah.txt
   2. python alat/teks/waktu_kata.py ${nama.slice(0, 2)}
-  3. Gambar adegan di d1.js, susun rencana.py, lalu: python puisi/${nama}/rencana.py
+  3. npm run sutradara -- ${nama.slice(0, 2)} susun      (rancangan emosi, kamera, ekspresi, gerak, SFX, musik)
+  4. Betulkan rancangannya di rencana.py, gambar adegan di d1.js, lalu: npm run sutradara -- ${nama.slice(0, 2)}
   Langkah lengkap ada di panduan/alur-kerja.md`);

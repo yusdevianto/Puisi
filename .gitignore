@@ -7,5 +7,7 @@ alat/musik/smp/*.tmp
 alat/teks/model/
 puisi/*/musik.wav
 puisi/*/mus0.wav
+puisi/*/sfx.wav
+puisi/*/rencana-lama.py
 puisi/*/audio/*.wav
 .claude/settings.local.json

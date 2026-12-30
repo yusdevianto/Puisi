@@ -20,10 +20,10 @@ Hasilnya `kata.json` (`[kata, jenis jeda, mulai, selesai]`, dalam waktu rekaman 
 
 ## 3. Rencana gambar
 
-Isi `Z` di `rencana.py`, satu baris per gambar:
+Mulai dengan `npm run sutradara -- 10 susun`: `Z`, `PUNCAK`, `MUSIK`, dan `END` terisi rancangan pertama, lengkap dengan emosi, ekspresi, gerak, kamera, dan SFX. Lalu betulkan sebagai sutradara menurut `sutradara.md`. Yang di bawah ini berlaku saat menyunting `Z`, satu baris per gambar:
 
 ```
-(waktu mulai, 'adegan', 'KODE,x,y', 'transisi', fokus potret, 'posisi landscape', 'posisi potret', 'kalimat')
+(waktu mulai, 'adegan', 'KODE,x,y', 'transisi', fokus potret, 'posisi landscape', 'posisi potret', 'kalimat', {arahan})
 ```
 
 - Waktu mulai diletakkan di jeda sebelum kata pertama kalimat itu, selisih maksimal 7 detik.
@@ -33,7 +33,7 @@ Isi `Z` di `rencana.py`, satu baris per gambar:
 
 Jalankan `python puisi/10-judul-puisi/rencana.py`. Skrip menulis `urut.js` dan `lines.js`, lalu mencetak jumlah gambar serta durasi terpanjang (harus 7 atau kurang).
 
-Sebelum menggambar, beri tiap baris satu emosi dan satu gerak dari `ekspresi-gerak.md`, lalu cek jumlah minimalnya. Beri juga satu angle atau gerakan kamera dari `kamera.md` dan isi `PUNCAK` dengan adegan kalimat terkuat. Skrip berhenti bila kameranya belum beragam.
+Skrip berhenti bila emosi, ekspresi, gerak, kamera, atau SFX belum memenuhi aturan. Lihat hasil keseluruhannya dengan `npm run sutradara -- 10 papan` sebelum menggambar.
 
 ## 4. Gambar adegan
 
@@ -53,9 +53,19 @@ npm run lembar -- 10 potret
 
 Buka gambar di `hasil/periksa/` dan periksa **semuanya**: benda pas di tangan, wajah tidak tertutup caption, caption tidak bertumpuk, tidak ada tepi kosong, isi cocok dengan kalimatnya. Perbaiki dulu, baru render.
 
-## 6. Musik
+## 6. Musik dan SFX
 
-Tentukan giliran dari `riwayat.md` dan `musik.md`, lalu buat `musik.py` di folder puisi:
+Isi `video` di `video.json` (bagian 7), lalu satu perintah membuat musik, SFX, dan campurannya:
+
+```
+npm run sutradara -- 10 suara
+```
+
+Kekerasan akhir sekitar -14 LUFS. Bila hanya SFX yang diubah: `npm run sutradara -- 10 suara --sfx`.
+
+### Cara lama: musik ditulis sendiri
+
+Bila musik otomatis kurang pas, buat `musik.py` di folder puisi; `suara` akan memakainya. Tentukan giliran dari `riwayat.md` dan `musik.md`, lalu ikuti contoh:
 
 - **Musik rotasi:** contoh `puisi/06-*/musik.py`. Bagi puisi menjadi bagian `(mulai, akhir, emosi awal, emosi akhir)` dengan emosi 0 sampai 1.
 - **Piano sedih:** contoh `puisi/07-*/musik.py`. Lagu yang lebih pendek dari puisinya disambung di titik yang sama nadanya (`alat/musik/cari_sambungan.py`).
@@ -81,6 +91,7 @@ Isi satu baris `video` untuk tiap cuplikan dan satu untuk yang utuh.
 | `suaraSampai` | Narasi dibisukan mulai detik ini, supaya kalimat berikutnya tidak ikut terdengar |
 | `campur.geser` | Jeda pembuka, harus sama dengan `OFF` di `rencana.py` |
 | `campur.musik` | Volume musik (0,66 sudah pas) |
+| `campur.sfx` | Volume SFX (bawaan 1,2). Tanpa kolom ini, SFX tidak dipakai |
 
 ## 8. Render dan kirim
 
