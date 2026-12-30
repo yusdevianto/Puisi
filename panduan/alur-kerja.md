@@ -91,7 +91,7 @@ Isi satu baris `video` untuk tiap cuplikan dan satu untuk yang utuh.
 | `suaraSampai` | Narasi dibisukan mulai detik ini, supaya kalimat berikutnya tidak ikut terdengar |
 | `campur.geser` | Jeda pembuka, harus sama dengan `OFF` di `rencana.py` |
 | `campur.musik` | Volume musik (0,66 sudah pas) |
-| `campur.sfx` | Volume SFX (bawaan 1,2). Tanpa kolom ini, SFX tidak dipakai |
+| `campur.sfx` | Volume SFX (bawaan 0,6: samar, jangan dinaikkan tanpa diminta). Tanpa kolom ini, SFX tidak dipakai |
 
 ## 8. Render dan kirim
 

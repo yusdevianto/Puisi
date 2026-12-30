@@ -25,7 +25,7 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 - **Ekspresi dan gerak harus beragam**: minimal 10 ekspresi dan 5 jenis gerak per puisi, dan minimal sepertiga gambar bertokoh memakai gerak berurutan.
 - **Angle dan gerakan kamera harus beragam**: kode yang sama tidak berturut-turut, minimal 6 angle dan 4 gerakan per puisi, kalimat terkuat selalu gambar dekat. Angle digambar di adegannya, bukan hanya zoom.
 - **Puisi baru selalu lewat mesin sutradara** (`npm run sutradara -- 12 susun`). Hasilnya rancangan: betulkan seperti sutradara, jangan dipakai mentah.
-- **SFX wajib ada, sedikit tetapi tepat**: hanya bunyi yang tampak atau disebut, kiasan tidak dibunyikan harfiah, suara puisi tetap paling jelas. Hanya dari `sfx/` (bebas hak cipta).
+- **SFX wajib ada, sedikit tetapi tepat**: hanya bunyi yang tampak atau disebut, kiasan tidak dibunyikan harfiah, dan **samar** di belakang suara puisi dan musik (`campur.sfx` 0,6, jangan dinaikkan tanpa diminta). Hanya dari `sfx/` (bebas hak cipta).
 - Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.
 - Thumbnail dibuat sekaligus dengan videonya: satu untuk tiap video.
 - Kirim tiap video begitu jadi, jangan ditahan sampai semuanya selesai.

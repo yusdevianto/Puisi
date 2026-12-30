@@ -1,6 +1,6 @@
 # SFX (puisi 12 ke atas, kedua gaya)
 
-SFX membuat penonton merasa berada di dalam gambar. Suara puisi tetap yang utama, jadi **sedikit tetapi tepat**.
+SFX membuat penonton merasa berada di dalam gambar. Suara puisi yang utama, lalu musik, dan SFX paling belakang: **samar, sedikit, tetapi tepat**. Pemilik sudah menolak SFX yang menonjol karena memecah fokus dari suara dan musik. Ukurannya: SFX terasa kalau dicari, tidak menarik perhatian sendiri.
 
 ## Cara menulis
 
@@ -18,7 +18,7 @@ Di `rencana.py`, bagian `sfx` tiap baris (lihat `sutradara.md`):
 
 1. **Benda dan tindakan yang terlihat saja.** Bunyikan yang tampak di gambar atau disebut kalimatnya. Kiasan tidak dibunyikan harfiah: "hatiku pecah" memakai `dentum-lembut` atau diam, bukan kaca pecah.
 2. **Satu tempat, satu suara latar.** Paling banyak 2 sekaligus. Pertahankan selama tempatnya sama; hilangkan saat pindah ke dalam pikiran.
-3. **Efek sekali bunyi rata-rata paling banyak satu tiap 6 detik**, dan paling banyak 3 dalam satu gambar. Efek yang sama tidak diulang dalam 8 detik.
+3. **Efek sekali bunyi rata-rata paling banyak satu tiap 10 detik**, dan paling banyak 3 dalam satu gambar. Efek yang sama tidak diulang dalam 8 detik.
 4. **Efek sinematik hanya untuk puncak dan perpindahan:** `naik` lalu `dentum` di kalimat paling menghancurkan, `cahaya` di doa atau lega, `mimpi` dan `gema-balik` saat masuk kenangan, `desir` bersama transisi sapuan.
 5. **Beri keheningan.** Sesudah pukulan besar, biarkan satu atau dua gambar tanpa efek. Diam sering lebih kuat.
 6. Efek keras (`guntur`, `pintu-banting`, `kaca-pecah`, `klakson`) diletakkan di jeda, bukan di atas kata.
@@ -27,7 +27,7 @@ Di `rencana.py`, bagian `sfx` tiap baris (lihat `sutradara.md`):
 
 Yang diperiksa otomatis: nama dan kata yang salah tulis, jumlah terlalu ramai, pengulangan rapat, dan puisi yang sama sekali tanpa SFX. Sisanya tanggung jawab sutradara.
 
-SFX ikut mengecil saat ada suara. Kerasnya diatur `campur.sfx` di `video.json` (bawaan 1,2) dan mengikuti `kuat` tiap gambar.
+SFX dilembutkan di wilayah nada suara manusia dan mengecil lagi saat ada kata. Kerasnya diatur `campur.sfx` di `video.json` (bawaan 0,6; jangan dinaikkan tanpa diminta pemilik) dan mengikuti `kuat` tiap gambar.
 
 ## Daftar
 

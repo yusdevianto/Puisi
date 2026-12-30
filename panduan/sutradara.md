@@ -53,7 +53,7 @@ Satu pengatur yang menyelaraskan **emosi, gambar, ekspresi, gerak, kamera, trans
 
 `suara` menyusun musik dari kurva `kuat`: Embun dan Badai disusun ulang mengikuti emosi, sedangkan lagu piano disambung di titik yang nadanya sama lalu volumenya mengikuti emosi. Tidak perlu lagi menulis `musik.py`. Bila folder puisi punya `musik.py`, file itu yang dipakai. Dengarkan sambungan yang kemiripannya di bawah 0,6.
 
-Volume campuran ada di `video.json` bagian `campur`: `musik` .66 dan `sfx` 1,2. Tanpa `sfx`, campuran sama seperti puisi lama.
+Volume campuran ada di `video.json` bagian `campur`: `musik` .66 dan `sfx` 0,6 (samar, permintaan pemilik; jangan dinaikkan tanpa diminta). Tanpa `sfx`, campuran sama seperti puisi lama.
 
 ## File
 

@@ -187,11 +187,11 @@ def pasang_sfx(G,puncak,K):
             pk+=1;L.append((['dentum@0','runtuh@0'][pk%2]) if g['emosi']=='hancur' else 'dentum@0' if g['emosi'] in('kaget','marah') else 'dentum-lembut@0' if g['emosi'] in('kecewa','sedih','cemas','sepi','lelah') else 'cahaya@0');lalu=g['t']
         else:
             for q,w in sekali:
-                if q in SFX and g['t']-lalu>=4 and g['t']-akhir.get(q,-99)>25:L.append(f'{q}@{w}');akhir[q]=lalu=g['t'];break
+                if q in SFX and g['t']-lalu>=9 and g['t']-akhir.get(q,-99)>25:L.append(f'{q}@{w}');akhir[q]=lalu=g['t'];break
             else:
                 b={'s':'desir-cepat','t':'masuk'}.get(g.get('tr'))
                 if b:L.append(b+'@-0.3')
-                elif g['emosi']=='cemas' and g['t']-akhir.get('jantung',-99)>45 and g['t']-lalu>=6:L.append('jantung@0.3');akhir['jantung']=lalu=g['t']
+                elif g['emosi']=='cemas' and g['t']-akhir.get('jantung',-99)>45 and g['t']-lalu>=9:L.append('jantung@0.3');akhir['jantung']=lalu=g['t']
         g['sfx']=L
 
 # ---------- 3. pemeriksaan ----------
@@ -254,7 +254,7 @@ def periksa_sfx(O):
         if len(l)>2:S.append(f"'{o['adegan']}': suara latar paling banyak 2 sekaligus")
         if len(o['sfx'])-len(l)>3:S.append(f"'{o['adegan']}': efek sekali bunyi paling banyak 3 dalam satu gambar")
     p=sum(SFX[n]['kelompok'] not in('transisi',) for _,n,_ in E)
-    if p>max(4,dur/6):S.append(f'efek sekali bunyi {p} buah, terlalu ramai untuk {dur:.0f} detik (paling banyak {int(max(4,dur/6))}). Sisakan yang paling berarti')
+    if p>max(4,dur/10):S.append(f'efek sekali bunyi {p} buah, terlalu ramai untuk {dur:.0f} detik (paling banyak {int(max(4,dur/10))}). Sisakan yang paling berarti')
     for (a,n,o),(b,m,q) in zip(E,E[1:]):
         if n==m and b-a<8 and SFX[n]['kelompok']!='langkah':S.append(f"SFX {n} berulang dalam {b-a:.1f} detik ('{o['adegan']}', '{q['adegan']}')")
     t=[o for o in O if o['sfx']]

@@ -20,7 +20,7 @@ for (const h of R.video) {
     `[0]aresample=48000,afade=t=in:d=0.08,afade=t=out:st=${f(V - .15)}:d=0.15,apad=whole_dur=${f(L)},asplit${X ? '=3[v][k][k2]' : '[v][k]'};` +
     `[1]volume=${C.musik},afade=t=in:d=0.8,afade=t=out:st=${f(L - 1.5)}:d=1.5[m];` +
     `[m][k]sidechaincompress=threshold=${C.ambang}:ratio=${C.rasio}:attack=60:release=700[d];[v]pan=stereo|c0=c0|c1=c0[vs];` +
-    (X ? `[2]volume=${C.sfx},afade=t=in:d=0.3,afade=t=out:st=${f(L - 1.2)}:d=1.2[e];[e][k2]sidechaincompress=threshold=${C.ambang}:ratio=1.7:attack=40:release=450[es];` : '') +   // SFX ikut mengecil saat ada suara, supaya kata tetap jelas
+    (X ? `[2]lowpass=f=5000,equalizer=f=2200:t=o:w=2.4:g=-6,volume=${C.sfx},afade=t=in:d=0.3,afade=t=out:st=${f(L - 1.2)}:d=1.2[e];[e][k2]sidechaincompress=threshold=${C.ambang}:ratio=3:attack=25:release=600[es];` : '') +   // SFX samar: wilayah nada suara manusia dikurangi, dan mengecil jelas saat ada kata
     `[vs][d]${X ? '[es]amix=inputs=3' : 'amix=inputs=2'}:normalize=0,volume=0.74,alimiter=limit=0.85:level=0[o]`, '-map', '[o]', '-ar', '48000', '-t', f(L), out]);
   const u = jalan(['-hide_banner', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-']);
   console.log(h.id, 'jadi', path.relative(U.AKAR, out), (u.match(/ I: +.*LUFS/g) || []).pop()?.trim(), (u.match(/Peak: +.*dBFS/g) || []).pop());

@@ -52,7 +52,7 @@ Z=[
 ` + pOut);
 const th = baca('thumb.js'), i = th.indexOf('const TH={'), j = th.indexOf('window.thumb=');
 tulis('thumb.js', th.slice(0, i) + `// Satu thumbnail per video. Contoh lengkap: puisi/07-*/thumb.js\nconst TH={\n${sj ? "async utuh(){await Promise.all(perlu('contoh').map(muat));TT=1.4;PR=.5;CM=[960,540,1.03];return adeganS('contoh')+ttl([['Judul',590,440,215,EM]],-4,590,400)}" : "utuh(){return full(P2)+ttl([['JUDUL',960,560,200,Y1]],'middle',-3,960,540)}"},\n};\n` + th.slice(j));
-tulis('video.json', JSON.stringify({ judul, gaya: sj ? 'senja' : 'warna', musik: '', rekaman: 'suara/rekaman.flac', campur: { musik: .66, ambang: .06, rasio: 2, geser: .6, sfx: 1.2 }, video: [{ id: 'utuh', file: nama.slice(3) + '-utuh.mp4', potret: false, c0: 0, c1: 60, lim: null, suaraSampai: 55, audio: 'audio/utuh.wav' }], thumbnail: { utuh: 'thumbnail-utuh-landscape.jpg' } }, null, 2) + '\n');
+tulis('video.json', JSON.stringify({ judul, gaya: sj ? 'senja' : 'warna', musik: '', rekaman: 'suara/rekaman.flac', campur: { musik: .66, ambang: .06, rasio: 2, geser: .6, sfx: .6 }, video: [{ id: 'utuh', file: nama.slice(3) + '-utuh.mp4', potret: false, c0: 0, c1: 60, lim: null, suaraSampai: 55, audio: 'audio/utuh.wav' }], thumbnail: { utuh: 'thumbnail-utuh-landscape.jpg' } }, null, 2) + '\n');
 console.log(`Siap: puisi/${nama}
 Berikutnya:
   1. Tulis naskah ke puisi/${nama}/naskah.txt
