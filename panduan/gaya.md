@@ -1,5 +1,7 @@
 # Aturan gaya
 
+Bagian Gambar, palet, dan font di sini milik gaya **Warna**; untuk **Senja** ikuti `gaya-senja.md`. Aturan lainnya berlaku untuk kedua gaya.
+
 Semua aturan ini berasal dari permintaan dan persetujuan pemilik proyek. Yang lebih baru mengalahkan yang lama; di sini hanya ditulis yang masih berlaku.
 
 ## Gambar
@@ -37,7 +39,7 @@ Semua aturan ini berasal dari permintaan dan persetujuan pemilik proyek. Yang le
 
 - 1 video utuh **landscape 1920x1080** dan beberapa cuplikan **portrait 1080x1920**, 30 fps.
 - Cuplikan diambil dari kalimat terbaik, masing-masing maksimal **70 detik**, mulai dan berakhir di kalimat utuh.
-- Jumlah cuplikan mengikuti permintaan. Bila tidak disebut, pakai 4 seperti tiga puisi terakhir.
+- Jumlah cuplikan mengikuti permintaan. Bila tidak disebut, pakai 3 seperti dua puisi terakhir.
 - Thumbnail satu per video (utuh dan setiap cuplikan) tanpa perlu diminta.
 - Kirim setiap video begitu jadi.
 

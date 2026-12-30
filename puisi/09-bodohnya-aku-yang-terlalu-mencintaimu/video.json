@@ -1,0 +1,60 @@
+{
+  "judul": "Bodohnya Aku yang Terlalu Mencintaimu",
+  "gaya": "senja",
+  "musik": "Rotasi 4: Doa (sampel VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0.6
+  },
+  "video": [
+    {
+      "id": "c1",
+      "file": "cuplikan-1-betapa-bodohnya-aku.mp4",
+      "potret": true,
+      "c0": 156.3,
+      "c1": 192.2,
+      "lim": 192.2,
+      "suaraSampai": 192.15,
+      "audio": "audio/c1.m4a"
+    },
+    {
+      "id": "c2",
+      "file": "cuplikan-2-seandainya-aku-bisa-kembali.mp4",
+      "potret": true,
+      "c0": 468.15,
+      "c1": 515.3,
+      "lim": 515.3,
+      "suaraSampai": 515.2,
+      "audio": "audio/c2.m4a"
+    },
+    {
+      "id": "c3",
+      "file": "cuplikan-3-kehilangan-diri-sendiri.mp4",
+      "potret": true,
+      "c0": 586.4,
+      "c1": 628,
+      "lim": null,
+      "suaraSampai": 622.4,
+      "audio": "audio/c3.m4a"
+    },
+    {
+      "id": "utuh",
+      "file": "bodohnya-aku-yang-terlalu-mencintaimu-utuh.mp4",
+      "potret": false,
+      "c0": 0,
+      "c1": 628,
+      "lim": null,
+      "suaraSampai": 622.4,
+      "audio": "audio/utuh.m4a", "crf": 24
+    }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-portrait.jpg",
+    "c2": "thumbnail-cuplikan-2-portrait.jpg",
+    "c3": "thumbnail-cuplikan-3-portrait.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

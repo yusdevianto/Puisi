@@ -11,7 +11,7 @@ async function satu(d, h) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const salin = /\.m4a$/i.test(aud);             // audio final disalin apa adanya, tidak dikompres ulang
   const f = spawn(U.ffmpeg(), ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(F), '-i', '-', '-i', aud,
-    '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast',
+    '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', String(h.crf || 17), '-preset', 'veryfast',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     ...(salin ? ['-c:a', 'copy'] : ['-c:a', 'aac', '-b:a', '256k', '-t', String(n / F)]), '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   f.on('error', e => U.gagal('ffmpeg tidak bisa dijalankan: ' + e.message + '\nJalankan "npm install" lagi, atau isi variabel FFMPEG.'));

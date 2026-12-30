@@ -28,13 +28,13 @@ async function browser() {
   try { return await chromium.launch(); }
   catch (e) { gagal('Browser belum terpasang. Jalankan: npx playwright install chromium\n\n' + e.message.split('\n')[0]); }
 }
-async function halaman(b, d, potret, html = 'a.html') {
+async function halaman(b, d, potret, html = 'a.html', waktu) {
   const p = await b.newPage({ viewport: potret ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   p.on('pageerror', e => { console.error('ERROR di halaman:', e.message.slice(0, 300)); process.exitCode = 1; });
   await p.goto(pathToFileURL(path.join(d, html)).href);
   const sj = require('./lukis').senja(d), f = await p.evaluate(async h => (await document.fonts.load(h)).length, sj ? '60px Tulis' : '700 60px Lem');
   if (!f) gagal(`Font ${sj ? 'Senja' : 'Lemonada'} tidak termuat. Pastikan folder font lengkap.`);
-  if (sj) { b.lukisan ||= require('./lukis').lukis(b, d, pekerja()); await p.evaluate(M => pasang(M), await b.lukisan); }   // gaya Senja: lukisan dibuat sekali, dipakai semua halaman
+  if (sj) { b.lukisan ||= {}; b.lukisan[d] ||= require('./lukis').lukis(b, d, pekerja(), waktu); await p.evaluate(M => pasang(M), await b.lukisan[d]); }   // gaya Senja: lukisan dibuat sekali, dipakai semua halaman
   return p;
 }
 // Jalankan fungsi untuk tiap butir dengan beberapa halaman sekaligus.

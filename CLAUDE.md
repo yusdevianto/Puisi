@@ -6,7 +6,7 @@ Repo ini membuat video ilustrasi dari rekaman pembacaan puisi. Pemiliknya menuli
 
 Sebelum mengerjakan puisi baru, baca berurutan:
 
-1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik
+1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik. Untuk gaya Senja baca juga `panduan/gaya-senja.md`
 2. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
 3. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
 4. `panduan/musik.md`: daftar musik, lisensi, dan giliran
@@ -14,7 +14,7 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 
 ## Aturan yang paling sering terlupa
 
-- Ilustrasi 2D hanya memakai **kuning, biru, pink** (palet di `base.js`). Lihat `panduan/contoh-gaya.png`.
+- **Gaya Warna:** hanya **kuning, biru, pink** (palet di `base.js`), contoh `panduan/contoh-gaya.png`. **Gaya Senja:** cat air matahari terbenam, contoh `panduan/contoh-gaya-senja.jpg`.
 - **Jangan ada judul** di atas video dan jangan ada kartu judul pembuka.
 - Gambar berganti setelah kalimat selesai, **maksimal 7 detik**, dan isinya pas dengan kalimat yang dibacakan.
 - **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
@@ -27,12 +27,13 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 ## Perintah
 
 ```
-npm run cek                          pastikan komputer ini menggambar sama dengan aslinya
+npm run cek [-- 09]                  pastikan komputer ini menggambar sama dengan aslinya
+npm run cek -- buat 10               simpan gambar acuan puisi yang baru selesai
 npm run render -- 07 [c1 utuh]       render video ke hasil/
 npm run lembar -- 07 potret          lembar kontak, WAJIB dilihat sebelum render
 npm run adegan -- 07 landscape nama  lihat satu adegan
 npm run thumbnail -- 07              thumbnail
-npm run baru -- 08-judul rekaman.wav "Judul"
+npm run baru -- 10-judul rekaman.wav "Judul" [warna|senja]
 npm run senja                        pratinjau gaya Senja
 npm run lukis -- 08                  lukis lapisan cat air (khusus puisi Senja)
 npm run campur -- 08                 campur suara dan musik
@@ -44,6 +45,6 @@ Di Windows, bila `.venv` ada, pakai `.venv\Scripts\python`.
 ## Menjaga hasil tetap sama
 
 - Jangan menaikkan versi di `package.json`, `package-lock.json`, atau `requirements.txt` tanpa diminta. Browser yang dipakai harus Chromium bawaan Playwright, bukan Chrome yang terpasang di komputer.
-- Jangan mengubah file puisi yang sudah jadi kecuali pemilik minta. Bila diubah, jalankan `npm run cek -- buat`.
-- Setelah puisi baru selesai: perbarui `panduan/riwayat.md`, jalankan `npm run cek -- buat`, lalu commit. Pastikan `git status` tidak memuat file video.
+- Jangan mengubah file puisi yang sudah jadi kecuali pemilik minta. Bila diubah, jalankan `npm run cek -- buat <nomor>`. `rig.js` dan `latar.js` di `gaya/senja/` dipakai bersama puisi 08 dan 09: tambah saja, jangan ubah yang sudah ada.
+- Setelah puisi baru selesai: perbarui `panduan/riwayat.md`, jalankan `npm run cek -- buat <nomor>`, lalu commit dan push. Pastikan `git status` tidak memuat file video.
 - File video tidak masuk repo (GitHub menolak file di atas 100 MB); hasilnya ada di `hasil/`.

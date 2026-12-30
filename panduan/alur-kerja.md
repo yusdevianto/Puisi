@@ -1,19 +1,19 @@
 # Alur kerja puisi baru
 
-Contoh nomor 08. Kerjakan berurutan; semua perintah dijalankan dari folder utama repo.
+Contoh nomor 10. Kerjakan berurutan; semua perintah dijalankan dari folder utama repo.
 
 ## 1. Siapkan folder
 
 ```
-npm run baru -- 08-judul-puisi "rekaman.wav" "Judul Puisi"
+npm run baru -- 10-judul-puisi "rekaman.wav" "Judul Puisi" warna
 ```
 
-Mesin terbaru disalin dari puisi 07 tanpa adegannya. Tulis naskah ke `naskah.txt`: persis seperti yang dibacakan, satu frasa per baris, baris kosong antarkalimat, `***` antarbait. Judul yang tidak dibacakan jangan ditulis.
+Kata terakhir adalah gayanya: `warna` (bawaan, mesin puisi 07) atau `senja` (mesin puisi 08, baca `gaya-senja.md`). Adegan lama tidak ikut tersalin. Tulis naskah ke `naskah.txt`: persis seperti yang dibacakan, satu frasa per baris, baris kosong antarkalimat, `***` antarbait. Judul yang tidak dibacakan jangan ditulis.
 
 ## 2. Waktu tiap kata
 
 ```
-python alat/teks/waktu_kata.py 08
+python alat/teks/waktu_kata.py 10
 ```
 
 Hasilnya `kata.json` (`[kata, jenis jeda, mulai, selesai]`, dalam waktu rekaman asli). Bila tidak ada naskah, skrip membuat `naskah-kasar.txt`; rapikan, simpan sebagai `naskah.txt`, lalu jalankan lagi. Periksa keluaran `kosong`: harus kosong. `--ulang` mendengarkan rekaman dari awal.
@@ -31,22 +31,22 @@ Isi `Z` di `rencana.py`, satu baris per gambar:
 - Set `END` (akhir video): sekitar 5 detik setelah kata terakhir.
 - Kode posisi dan transisi ada di `mesin.md`.
 
-Jalankan `python puisi/08-judul-puisi/rencana.py`. Skrip menulis `urut.js` dan `lines.js`, lalu mencetak jumlah gambar serta durasi terpanjang (harus 7 atau kurang).
+Jalankan `python puisi/10-judul-puisi/rencana.py`. Skrip menulis `urut.js` dan `lines.js`, lalu mencetak jumlah gambar serta durasi terpanjang (harus 7 atau kurang).
 
 ## 4. Gambar adegan
 
 Tulis adegan di `d1.js`, `d2.js`, dan seterusnya (daftarkan di `a.html` dan `t.html`). Lihat satu per satu:
 
 ```
-npm run adegan -- 08 landscape namaadegan
-npm run adegan -- 08 potret namaadegan:0.8
+npm run adegan -- 10 landscape namaadegan
+npm run adegan -- 10 potret namaadegan:0.8
 ```
 
 ## 5. Periksa sebelum render
 
 ```
-npm run lembar -- 08 landscape
-npm run lembar -- 08 potret
+npm run lembar -- 10 landscape
+npm run lembar -- 10 potret
 ```
 
 Buka gambar di `hasil/periksa/` dan periksa **semuanya**: benda pas di tangan, wajah tidak tertutup caption, caption tidak bertumpuk, tidak ada tepi kosong, isi cocok dengan kalimatnya. Perbaiki dulu, baru render.
@@ -61,18 +61,21 @@ Tentukan giliran dari `riwayat.md` dan `musik.md`, lalu buat `musik.py` di folde
 Jalankan, lalu isi `video` di `video.json` (lihat bagian berikut) dan campur:
 
 ```
-python puisi/08-judul-puisi/musik.py
-npm run campur -- 08
+python puisi/10-judul-puisi/musik.py
+npm run campur -- 10
 ```
 
 Kekerasan akhir sekitar -14 LUFS.
 
 ## 7. video.json
 
+Isi satu baris `video` untuk tiap cuplikan dan satu untuk yang utuh.
+
 | Kolom | Arti |
 |---|---|
 | `c0`, `c1` | Awal dan akhir potongan dalam detik video |
 | `lim` | Caption berhenti di detik ini. Cuplikan tengah: sama dengan `c1`. Video sampai akhir: `null` |
+| `crf` | Boleh kosong. `24` untuk video sekitar 10 menit supaya filenya lebih kecil |
 | `suaraSampai` | Narasi dibisukan mulai detik ini, supaya kalimat berikutnya tidak ikut terdengar |
 | `campur.geser` | Jeda pembuka, harus sama dengan `OFF` di `rencana.py` |
 | `campur.musik` | Volume musik (0,66 sudah pas) |
@@ -80,13 +83,15 @@ Kekerasan akhir sekitar -14 LUFS.
 ## 8. Render dan kirim
 
 ```
-npm run render -- 08 c1
+npm run render -- 10 c1
 ```
 
-Kirim tiap video begitu selesai, cuplikan dulu lalu yang utuh. Isi `thumb.js` dan jalankan `npm run thumbnail -- 08`, lalu salin hasilnya ke `puisi/08-*/thumbnail/`.
+Bila komputer pemilik tersedia, render di sana; bila tidak, di server. Bila render dihentikan lalu diulang, pastikan proses ffmpeg yang lama sudah mati, karena bisa merusak file baru. Sebelum mengirim, putar seluruh isi video utuh dengan `ffmpeg -v error -i video.mp4 -f null -`; harus tanpa pesan.
+
+Kirim tiap video begitu selesai, cuplikan dulu lalu yang utuh. Isi `thumb.js` dan jalankan `npm run thumbnail -- 10`, lalu salin hasilnya ke `puisi/10-*/thumbnail/`.
 
 ## 9. Simpan
 
 1. Ubah audio final menjadi m4a (`ffmpeg -i audio/c1.wav -c:a aac -b:a 256k audio/c1.m4a`) dan sesuaikan `audio` di `video.json`, karena `.wav` tidak masuk repo.
 2. Perbarui `riwayat.md`.
-3. `npm run cek -- buat`, lalu commit dan push.
+3. `npm run cek -- buat 10`, lalu commit dan push.

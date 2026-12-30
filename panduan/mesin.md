@@ -1,5 +1,7 @@
 # Mesin gambar
 
+File ini tentang gaya **Warna**. Mesin gaya Senja ada di `gaya-senja.md`; `rencana.py`, `video.json`, dan pelajaran rendernya sama.
+
 Setiap adegan adalah fungsi JavaScript yang mengembalikan SVG untuk satu saat. Browser menggambarnya 30 kali per detik, lalu ffmpeg menyusunnya menjadi video. Tidak ada gambar dari AI atau stok.
 
 ## File di tiap puisi (bentuk terbaru, puisi 04 ke atas)
@@ -15,7 +17,7 @@ Setiap adegan adalah fungsi JavaScript yang mengembalikan SVG untuk satu saat. B
 | `thumb.js` | Thumbnail |
 | `video.json` | Daftar video, potongan waktu, dan audio |
 
-Puisi 01 sampai 03 memakai bentuk lama tanpa `rencana.py`. Untuk puisi baru, selalu mulai dari puisi 07 lewat `npm run baru`.
+Puisi 01 sampai 03 memakai bentuk lama tanpa `rencana.py`. Untuk puisi baru, selalu mulai dari puisi 07 lewat `npm run baru` (Senja: dari puisi 08).
 
 ## Menulis adegan
 
@@ -40,5 +42,5 @@ Puisi 01 sampai 03 memakai bentuk lama tanpa `rencana.py`. Untuk puisi baru, sel
 - `clipPath` memerlukan `id` yang unik di dalam satu adegan.
 - `lim` di `video.json` juga mengatur lamanya memudar di akhir: `0` memudar 1,8 detik, `null` atau angka 0,9 detik.
 - Render memakai 4 halaman browser sekaligus. Bila komputer berat: `HALAMAN=2`. Kecepatan di server 4 inti: cuplikan kurang dari 1 menit, video utuh 6 menit sekitar 6 menit.
-- PC pemilik (KP-Pendanaan-02-YD) berhasil merender puisi 08 dengan CPU dan `HALAMAN=8`: cuplikan sekitar 1 menit 10 detik, video utuh 4:41 sekitar 6,5 menit.
+- PC pemilik (Windows) berhasil merender puisi 08 dengan CPU dan `HALAMAN=8`: cuplikan sekitar 1 menit 10 detik, video utuh 4:41 sekitar 6,5 menit.
 - Render dengan kartu grafis (NVENC) belum pernah berhasil dipakai di proyek ini. Yang paling berat adalah menggambar, jadi keuntungannya kecil.

@@ -1,20 +1,23 @@
 // Pastikan komputer ini menghasilkan gambar yang sama dengan aslinya.
 // Pakai:  npm run cek             (membandingkan dengan alat/referensi)
-//         npm run cek -- buat     (menulis ulang referensi; hanya bila puisinya memang diubah)
+//         npm run cek -- 09       (satu puisi saja)
+//         npm run cek -- buat 09  (menulis referensi puisi baru, atau puisi yang memang diubah)
 const { execFileSync } = require('child_process');
 const U = require('./umum'), { path, fs } = U, REF = path.join(__dirname, 'referensi');
 (async () => {
-  const buat = process.argv[2] === 'buat'; fs.mkdirSync(REF, { recursive: true });
+  const A = process.argv.slice(2), buat = A[0] === 'buat', saja = A.filter(x => /^\d\d$/.test(x));
+  if (buat && !saja.length) U.gagal('Sebutkan puisinya, misalnya: npm run cek -- buat 09'); fs.mkdirSync(REF, { recursive: true });
   try { console.log(execFileSync(U.ffmpeg(), ['-version'], { encoding: 'utf8' }).split('\n')[0]); } catch (e) { U.gagal('ffmpeg tidak bisa dijalankan: ' + e.message); }
   const b = await U.browser(); console.log('Chromium', b.version()); const J = [];
   for (const n of fs.readdirSync(path.join(U.AKAR, 'puisi')).sort()) {
+    if (saja.length && !saja.includes(n.slice(0, 2))) continue;
     const d = path.join(U.AKAR, 'puisi', n), V = U.rencana(d).video;
     if (!buat && !fs.existsSync(path.join(REF, `${n.slice(0, 2)}_${V[0].id}_1.png`))) { console.log(`- puisi ${n.slice(0, 2)} belum punya referensi, dilewati`); continue; }
     for (const h of [V.find(v => v.potret), V.find(v => !v.potret)]) if (h) [.31, .74].forEach((q, i) => J.push({ d, h, t: h.c0 + (h.c1 - h.c0) * q, f: path.join(REF, `${n.slice(0, 2)}_${h.id}_${i + 1}.png`) }));
   }
   const banding = await b.newPage(); let buruk = 0, maks = 0;
   await U.paralel(U.pekerja(), J, async ({ d, h, t, f }) => {
-    const p = await U.halaman(b, d, h.potret); await p.evaluate(x => frame(...x), [t, h.potret ? 1 : 0, h.c0, h.c1, U.batas(h)]);
+    const p = await U.halaman(b, d, h.potret, 'a.html', J.filter(j => j.d === d).map(j => j.t)); await p.evaluate(x => frame(...x), [t, h.potret ? 1 : 0, h.c0, h.c1, U.batas(h)]);
     // disimpan setengah ukuran supaya repo tetap ringan
     const g = await p.screenshot({ type: 'png', scale: 'css' }); await p.close();
     const r = await banding.evaluate(async ([a, r]) => {

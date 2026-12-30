@@ -28,17 +28,20 @@ Aturan lain (kamera, pergantian gambar, tokoh baru di tiap puisi, musik, thumbna
 | `alat/lukis.js` | Melukis semua lapisan sekali, disimpan di `hasil/lukisan/` |
 | `gaya/senja/pratinjau.js` | Pratinjau 3 detik (`npm run senja`) |
 
-Contoh lengkap: `puisi/08-ternyata-aku-salah-memercayaimu/`.
+Contoh lengkap: `puisi/08-*/` (4:41) dan `puisi/09-*/` (10:28, 177 adegan).
 
 ## Membuat puisi Senja baru
 
-1. `npm run baru` masih menyiapkan gaya Warna. Setelah dijalankan, hapus `alat.js`, `mesin.js`, `akhir.js` dari folder puisi, salin `a.html`, `t.html`, dan `thumb.js` dari puisi 08, lalu isi `"gaya": "senja"` di `video.json`.
+1. `npm run baru -- 10-judul "rekaman.wav" "Judul" senja` menyiapkan folder lengkap dengan satu adegan contoh. Lanjutkan sesuai `alur-kerja.md`.
 2. Satu adegan = fungsi yang mengembalikan **daftar lapisan**, dari jauh ke dekat: `nama:()=>[LG(...), lap(.4, L=>{...}), O({...}), hujan(...)]`. `lap(d, lukis, gerak)`: `d` parallax, `lukis` digambar sekali, `gerak(t)` mengembalikan transform. `hidup(d, t=>svg)` untuk yang berubah tiap saat.
 3. Satuan adegan **1344x756**, pusat x=672. Potret hanya melihat x 462 sampai 882.
-4. `npm run lukis -- 08` melukis yang belum ada (sekitar 10 menit untuk 75 adegan; sesudahnya hanya yang berubah). Perintah lembar, adegan, thumbnail, dan render menjalankannya otomatis.
+4. `npm run lukis -- 08` melukis yang belum ada (sekitar 10 menit untuk 75 adegan, 15 menit untuk 177; sesudahnya hanya yang berubah). Perintah lembar, adegan, thumbnail, dan render menjalankannya otomatis untuk **semua** adegan, jadi mulai melukis sejak adegan pertama selesai.
 5. Posisi caption di `rencana.py`: `A` atas, `BB` bawah, `KI KIt KIb` kiri atas/tengah/bawah, `KA KAt KAb` kanan. Jangan memakai posisi yang sama dua kali dalam satu gambar.
 
-- `siapa`: `dia` (gadis), `ia` (laki-laki), `lain` (perempuan lain). Untuk puisi berikutnya buat pakaian dan rambut baru (`TOKOH` dan bentuk rambut di `rig.js`).
+- `siapa`: tokoh di `TOKOH` (`rig.js`). Yang sudah dipakai: `dia`, `ia`, `lain` (puisi 08); `na`, `nb`, `nl`, `ra`, `si`, `te` (puisi 09). **Buat tokoh baru di `d1.js` puisi itu**, contohnya `TOKOH.aku` yang disiapkan `npm run baru`:
+  - `rb` bentuk rambut: `panjang` (bisa memakai `bando:'#warna'`), `bob`, `pendek` (laki-laki); `wr` tiga warna rambut.
+  - `baju`, `rok`, `celana`: tiga warna (dasar, terang, gelap). `kardigan:1` baju terbuka di depan, `kerah:1` berkerah, `cw:1` badan laki-laki, `kk` warna kaki, `sz` ukuran.
+  - Bentuk rambut atau pakaian lain: tambahkan pilihan baru di `rig.js` tanpa mengubah yang lama, lalu `npm run cek -- 08 09`.
 - `pose`: berdiri, jalan, lari, duduk, lantai, peluklutut, berlutut, bersila. `v`: samping (bawaan), `depan`, `belakang`. `tua:1` memutihkan rambut (tampak belakang).
 - `raut`: tenang, senyum, bahagia, sedih, pejam, nangis, bicara, kaget, marah, damai, isak.
 - `orang()` memberi `.tg` dan `.tj` (letak tangan) untuk benda yang dipegang.
@@ -47,8 +50,10 @@ Contoh lengkap: `puisi/08-ternyata-aku-salah-memercayaimu/`.
 
 - Dinding tanpa lantai: isi `y:900` supaya tidak ada pita putih di bawah.
 - Cahaya (`nyala`) memakai gradasi lembut; lingkaran bertumpuk tampak seperti cincin.
-- Kecepatan di server 4 inti: cuplikan sekitar 1,5 menit.
+- Warna di `L.cat` dan `L.isi` harus 6 digit (`#ffffff`, bukan `#fff`).
+- Video sekitar 10 menit: pasang `"crf": 24` pada video utuh di `video.json` supaya filenya tidak terlalu besar.
+- Kecepatan di server 4 inti: cuplikan sekitar 1,5 menit, video utuh 4:41 sekitar 9 menit.
 
 ## Status
 
-Dipakai pertama kali untuk puisi 08.
+Dipakai untuk puisi 08 dan 09.

@@ -2,7 +2,7 @@
   "name": "puisi",
   "version": "1.0.0",
   "private": true,
-  "description": "Pembuat video ilustrasi puisi: ilustrasi 2D kuning, biru, pink",
+  "description": "Pembuat video ilustrasi puisi: gaya Warna (kuning, biru, pink) dan gaya Senja (cat air)",
   "scripts": {
     "pasang": "playwright install chromium",
     "cek": "node alat/cek.js",

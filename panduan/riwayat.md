@@ -1,6 +1,6 @@
 # Riwayat
 
-**Giliran musik berikutnya: rotasi nomor 4, Doa** (kecuali pemilik memilih lain).
+**Giliran musik berikutnya: rotasi nomor 5, Fajar** (kecuali pemilik memilih lain).
 
 | No | Puisi | Musik | Cuplikan | Tokoh yang sudah dipakai |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@
 | 06 | Kekasih yang Tak Boleh Dikenal Dunia | Rotasi 3, Badai | 4 | Gadis berbandana kuning, laki-laki mantel krem syal pink |
 | 07 | Rumah yang Sering Kita Lupa Syukuri | Piano 2, Untuk Ivanka | 4 | Istri rambut bob gaun kuning, suami berkumis hoodie pink, anak perempuan berkuncir, anak laki-laki ikal, kucing kuning |
 | 08 | Ternyata Aku Salah Memercayaimu (gaya **Senja**) | Piano 7, Prelude Duka (pilihan pemilik) | 3 | Gadis kuncir kuda pita pink sweter kuning rok merah, laki-laki ikal hoodie biru, perempuan lain rambut cokelat sweter ungu |
+| 09 | Bodohnya Aku yang Terlalu Mencintaimu (gaya **Senja**) | Rotasi 4, Doa | 3 | Perempuan rambut panjang bando kuning kardigan biru rok kuning, laki-laki sweter marun, dua teman perempuan berambut bob |
 
 ## Catatan
 

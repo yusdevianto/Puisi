@@ -13,6 +13,7 @@ os.chdir(c[0]);R=json.load(open('video.json',encoding='utf-8'))['rekaman']
 vo16=os.path.join(tempfile.mkdtemp(),'vo16.wav')
 subprocess.run([jalur.FF,'-v','error','-y','-i',R,'-ac','1','-ar','16000','-c:a','pcm_s16le',vo16],check=True)
 if not os.path.exists('asr.json') or '--ulang' in sys.argv:
+    os.environ.setdefault('HF_HUB_DISABLE_XET','1')   # unduhan model sering macet lewat Xet
     from faster_whisper import WhisperModel
     from scipy.io import wavfile
     import numpy as np
