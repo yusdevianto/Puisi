@@ -52,6 +52,7 @@ Contoh lengkap: `puisi/08-*/` (4:41) dan `puisi/09-*/` (10:28, 177 adegan).
   - `ayun: 3` — ayunan lembut rok/kuncir mengikuti emosi & angin.
   - `gestur`: `usapAirMata`, `pelukDada`, `lambai`, `tengadah`, `tunjukJauh`, `napasPanjang`.
   - `jalanHidup({...})` — siklus jalan 2 fase kaki bergantian + ayunan lengan berlawanan + bob kepala + kedip otomatis.
+- **Gerak berurutan dan 6 ekspresi tambahan** (`tertawa`, `tersedu`, `menahan`, `takut`, `geram`, `sayang`) untuk puisi 12 ke atas: lihat `ekspresi-gerak.md`.
 - `orang()` memberi `.tg` dan `.tj` (letak tangan) untuk benda yang dipegang.
 
 ## Angle & Gerakan Kamera Sinematik (Upgrade)

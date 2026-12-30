@@ -12,11 +12,13 @@ for (const s of ['suara', 'audio', 'thumbnail']) fs.mkdirSync(path.join(d, s), {
 const r = spawnSync(U.ffmpeg(), ['-v', 'error', '-y', '-i', rek, '-ac', '1', '-c:a', 'flac', path.join(d, 'suara', 'rekaman.flac')], { encoding: 'utf8' });
 if (r.error || r.status) U.gagal('Rekaman tidak bisa dibaca: ' + (r.error?.message || r.stderr));
 for (const f of sj ? ['base.js'] : ['base.js', 'alat.js', 'akhir.js']) fs.copyFileSync(path.join(A, f), path.join(d, f));
-const tanpa = s => s.replace(/<script src=d[2-9]\.js><\/script>/g, '');
+// hidup.js = ekspresi dan gerak tokoh (panduan/ekspresi-gerak.md); hanya puisi baru yang memuatnya
+const tanpa = s => s.replace(/<script src=d[2-9]\.js><\/script>/g, '').replace('<script src=d1.js>', `<script src=../../gaya/${sj ? 'senja' : 'warna'}/hidup.js></script><script src=d1.js>`);
 tulis('a.html', tanpa(baca('a.html'))); tulis('t.html', tanpa(baca('t.html')));
 if (!sj) tulis('mesin.js', baca('mesin.js').replace(/const END=[\d.]+/, 'const END=SHOTS.at(-1)[0]'));
 tulis('d1.js', sj ? `// Adegan puisi ini, gaya Senja. Adegan = daftar lapisan dari jauh ke dekat. Satuan 1344x756, pusat x=672; potret hanya melihat x 462-882.
 // Gambar adegan dan tokoh BARU untuk tiap puisi. Contoh lengkap: puisi/08-*/d1.js sampai d4.js. Kamus: panduan/gaya-senja.md
+// Ekspresi dan gerak (gerak, babak, jalan, lari, berpelukan, putar, rautUbah): panduan/ekspresi-gerak.md
 ` + baca('d1.js').match(/const S=\{\};[\s\S]*?(?=Object\.assign)/)[0] + `// Tokoh baru: ganti warna, rambut (rb), dan pakaiannya.
 TOKOH.aku={lk:[92,96],hip:-198,bh:110,la:[58,52],lw:[13.5,12.5,10.5],baju:['#7f9a94','#b5c8b4','#48645f'],garis:T1,kk:'#e2a287',sz:.9,rb:'bob',wr:['#3a2a30','#7a5040','#c99c78'],rok:['#e08f86','#f6bfa4','#a85a62']};
 Object.assign(S,{
@@ -24,6 +26,7 @@ contoh:()=>[LG('senja'),lap(.4,L=>kota(L,{seed:11,t:[120,280]})),lap(.7,L=>ubin(
 });
 ` : `// Adegan puisi ini. Gambar adegan BARU untuk tiap kalimat, jangan memakai ulang adegan puisi lain.
 // Contoh lengkap: puisi/07-*/d1.js sampai d4.js. Tambah d2.js dst. di a.html dan t.html bila perlu.
+// Ekspresi dan gerak (gerak, babak, jalan, lari, berpelukan) serta rambut tampak depan RD: panduan/ekspresi-gerak.md
 Object.assign(S,{
 contoh:o=>pl(bg(P2)+papan(P3),.15)+lantai(B3,B4,900)+pl(F('e',960,990,1.0,{f:1,mood:'calm',A:[20,150],nod:-4}),.7),
 });

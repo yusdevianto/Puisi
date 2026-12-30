@@ -12,8 +12,9 @@ window.lukis=async(n,i)=>{const L=REK[n][i].lukis(),c=new OffscreenCanvas(L.W,L.
 window.pasang=M=>{SP=M};
 const IM=new Map();
 const muat=async u=>{let im=IM.get(u);if(im){IM.delete(u);IM.set(u,im);return im.siap}im=new Image();im.src=u;im.siap=im.decode();IM.set(u,im);if(IM.size>70)IM.delete(IM.keys().next().value);return im.siap};
-const perlu=n=>[...(SP[n]||[]).filter(Boolean).map(s=>s.u),...(SP._kertas?[SP._kertas[0].u]:[])];
-function adeganS(n){const A=lapisan(n),G=SP[n]||[];let o='',b='',d=null;const tutup=()=>{if(b)o+=pl(b,d);b=''};A.forEach((e,i)=>{let s='';if(e.f)s=e.f(TT);else if(G[i])s=tempel(G[i],e.gerak?e.gerak(TT):'',e.op?`opacity="${cl(e.op(TT)).toFixed(3)}"`:'');if(!s)return;if(e.d!==d){tutup();d=e.d}b+=s});tutup();return o}
+// t (opsional): hanya gambar yang tampil di sekitar detik itu (lapisan ber-ada, dari hidup.js)
+const perlu=(n,t)=>[...(SP[n]||[]).filter((s,i)=>{if(!s)return false;const e=t==null?null:lapisan(n)[i];return!e||!e.ada||e.ada(t)||e.ada(t+.12)}).map(s=>s.u),...(SP._kertas?[SP._kertas[0].u]:[])];
+function adeganS(n){const A=lapisan(n),G=SP[n]||[];let o='',b='',d=null;const tutup=()=>{if(b)o+=pl(b,d);b=''};A.forEach((e,i)=>{if(e.ada&&!e.ada(TT))return;let s='';if(e.f)s=e.f(TT);else if(G[i])s=tempel(G[i],e.gerak?e.gerak(TT):'',e.op?`opacity="${cl(e.op(TT)).toFixed(3)}"`:'');if(!s)return;if(e.d!==d){tutup();d=e.d}b+=s});tutup();return o}
 function shot(i,t){const[a,n,o,cm,tr,px]=SHOTS[i],b=SHOTS[i+1][0],d0=TRD[tr]/2;TT=t-a+d0;DUR=b-a+d0+TRD[SHOTS[i+1][4]||'c']/2;PR=cl(TT/DUR);const e=o&&o.ease=='linear'?PR:o&&o.ease=='masuk'?PR*PR:o&&o.ease=='keluar'?1-(1-PR)*(1-PR):.45*PR+.55*ss(0,1,PR);
  let[x0,y0,z0,x1,y1,z1]=cm;const dr=o&&o.drift||0;let x=x0+(x1-x0)*e+(3+dr*9)*sin(TT*.9),y=y0+(y1-y0)*e+(2.5+dr*7)*sin(TT*1.1+1),z=z0*Math.pow(z1/z0,e);
  const rot=o&&(o.rot0||o.rot1)?(o.rot0||0)+((o.rot1??(o.rot0||0))-(o.rot0||0))*e:0;
@@ -49,7 +50,7 @@ function subs(t,port){let o='';for(let li=0;li<LINES.length;li++){const l=LINES[
   o3[0]+=T(`fill="#3a1826" stroke="#3a1826" stroke-width="${(30*s).toFixed(1)}"`,.16,5)+T(`fill="#3a1826" stroke="#3a1826" stroke-width="${(21*s).toFixed(1)}"`,.26,4);o3[1]+=T(`fill="#4a2028" stroke="#4a2028" stroke-width="${(12.5*s).toFixed(1)}"`,.92,2);o3[2]+=T(`fill="${q.k?'#ffdf8c':'#fdf3e0'}" stroke="${q.k?'#ffdf8c':'#fdf3e0'}" stroke-width="${(q.k?4.6*s:3.6*s).toFixed(1)}"`)}});
   o+=`<g transform="translate(0 ${(-3*lt).toFixed(1)}) rotate(${(ang+.35*sin(lt*1.1)).toFixed(2)} ${cx} ${cy})">${o3.join('')}</g>`}return o}
 const kertasL=(w,h)=>SP._kertas?`<g style="mix-blend-mode:multiply"><image href="${SP._kertas[0].u}" width="${Math.max(w,h)}" height="${Math.min(w,h)}" preserveAspectRatio="none" ${h>w?`transform="translate(${w} 0) rotate(90)"`:''}/></g>`:'';
-window.frame=async(t,port,c0,c1,lim)=>{PORT=port;LIM=lim||1e9;C0=c0;const[a,b]=aktif(t),w=port?1080:1920,h=port?1920:1080;await Promise.all([a,b].filter(i=>i>=0).flatMap(i=>perlu(SHOTS[i][1])).map(muat));const nx=SHOTS[a+1];if(nx&&nx[0]-t<1.5&&nx[1])perlu(nx[1]).forEach(muat);
+window.frame=async(t,port,c0,c1,lim)=>{PORT=port;LIM=lim||1e9;C0=c0;const[a,b]=aktif(t),w=port?1080:1920,h=port?1920:1080;await Promise.all([a,b].filter(i=>i>=0).flatMap(i=>perlu(SHOTS[i][1],t-SHOTS[i][0]+TRD[SHOTS[i][4]]/2)).map(muat));const nx=SHOTS[a+1];if(nx&&nx[0]-t<1.5&&nx[1])perlu(nx[1],0).forEach(muat);
  let s=gambar(t);TT=t;s+=kertasL(w,h)+subs(t,port);const f=1-Math.min(ss(c0,c0+.4,t+.12),1-ss(c1-(lim?.9:1.8),c1-.05,t));if(f>0)s+=rc(-50,-50,w+100,h+100,GL,0,`opacity="${f.toFixed(3)}"`);document.body.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>`};
 S._kertas=()=>[lap(0,L=>L.titik('kertas',[0,0,1344,756]),null,1)];TK.kertas=()=>(x,y)=>{const v=.978+.034*(butir(x*1.7,y*1.7)-.5)*2+.04*(fbm(x/3,y/3)-.5),n=(fbm(x/120,y/120)-.5)*.03,p=255*jepit(v+n);return[p,p*.995,p*.982,1]};
 window.DAFTAR=()=>[...new Set(['_kertas',...SHOTS.slice(0,-1).map(s=>s[1]),...(window.TAMBAHAN||[])])];
