@@ -1,8 +1,28 @@
 # Musik
 
-Semua boleh dipakai di video yang dimonetisasi, tanpa wajib mencantumkan kredit. Bila pemilik hanya menyebut nomor, pastikan daftar mana yang dimaksud: "piano 2" berarti daftar piano, "nomor 2" berarti rotasi.
+Semua boleh dipakai di video yang dimonetisasi, tanpa wajib mencantumkan kredit.
 
-## Rotasi 5 backsound
+## Giliran: 9 musik
+
+Dipilih pemilik pada 30 Desember 2026. Tiap puisi baru memakai musik berikutnya; setelah giliran 9 kembali ke giliran 1. Pilihan pemilik selalu mengalahkan giliran. Musik yang berikutnya dicatat di `riwayat.md`.
+
+| Giliran | Musik | Asal |
+|---|---|---|
+| 1 | Embun | Rotasi 2 |
+| 2 | Badai | Rotasi 3 |
+| 3 | Nocturne Perpisahan | Piano 1 |
+| 4 | Untuk Ivanka | Piano 2 |
+| 5 | Nocturne Malam Kelabu | Piano 3 |
+| 6 | Waltz Kenangan | Piano 4 |
+| 7 | Nocturne Badai Hati | Piano 5 |
+| 8 | Pengakuan Sebelum Tidur | Piano 6 |
+| 9 | Prelude Duka | Piano 7 |
+
+Surat Terakhir, Doa, Fajar (rotasi 1, 4, 5), dan 3 pilihan awal tidak ikut giliran. Filenya tetap disimpan dan hanya dipakai bila pemilik memintanya.
+
+Sebut musik dengan namanya, karena nomor giliran, rotasi, dan piano berbeda. Bila pemilik hanya menyebut nomor, pastikan daftar mana yang dimaksud: "piano 2" berarti daftar piano, "rotasi 2" berarti daftar rotasi.
+
+## 5 backsound rotasi
 
 Disusun sendiri dengan sampel alat musik asli VSCO 2 CE (CC0). Contoh dengar ada di `musik/rotasi-5-backsound/`. Untuk video, musik disusun ulang mengikuti panjang dan emosi puisi.
 
@@ -14,11 +34,13 @@ Disusun sendiri dengan sampel alat musik asli VSCO 2 CE (CC0). Contoh dengar ada
 | 4 | Doa | Organ dan oboe, khidmat | `06-doa-organ-dan-oboe` |
 | 5 | Fajar | Orkestra semangat | `07-fajar-semangat` |
 
-Giliran berputar: setelah nomor 5 kembali ke nomor 1. Pilihan pemilik selalu mengalahkan giliran.
+Hanya nomor 2 dan 3 yang ikut giliran sekarang.
 
 Sampel alat musik diunduh otomatis saat pertama kali dipakai ke `alat/musik/smp/` (versinya dikunci; seluruhnya sekitar 1,2 GB, biasanya hanya sebagian yang terunduh).
 
 ## 7 piano sedih
+
+Semuanya ikut giliran.
 
 Rekaman piano sungguhan, CC0 atau domain publik, volume sudah disamakan (-18 LUFS). Pemilik sudah memutuskan cukup tujuh ini. Sumber dan lisensi tiap lagu: `musik/piano-sedih/sumber-dan-lisensi.md`.
 
