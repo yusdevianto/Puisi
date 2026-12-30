@@ -1,6 +1,6 @@
 # Riwayat
 
-**Giliran musik berikutnya: rotasi nomor 2, Embun** (kecuali pemilik memilih lain).
+**Giliran musik berikutnya: giliran 1 dari 9, Embun** (rotasi 2), kecuali pemilik memilih lain. Daftar 9 musiknya ada di `musik.md`.
 
 | No | Puisi | Musik | Cuplikan | Tokoh yang sudah dipakai |
 |---|---|---|---|---|
