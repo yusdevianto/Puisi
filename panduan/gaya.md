@@ -16,7 +16,7 @@ Semua aturan ini berasal dari permintaan dan persetujuan pemilik proyek. Yang le
 
 ## Gerak
 
-- Kamera bergerak sinematik di setiap gambar: mendekat, menjauh, atau menggeser pelan.
+- Kamera bergerak sinematik di setiap gambar: mendekat, menjauh, atau menggeser pelan. **Angle dan gerakannya beragam** menurut `kamera.md` (8 angle, 6 gerakan), diperiksa otomatis.
 - Tokoh bergerak dan berganti ekspresi mengikuti narasi: berlari, melompat, berlutut, menoleh, menyeka air mata, berpelukan. Daftar dan jumlah minimalnya di `ekspresi-gerak.md`.
 - Transisi mendukung cerita, misalnya halaman terbalik untuk kenangan atau awan untuk mimpi.
 - Gambar berganti **setelah kalimat selesai, maksimal 7 detik**, tidak pernah di tengah kata.

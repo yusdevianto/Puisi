@@ -23,7 +23,7 @@ Hasilnya `kata.json` (`[kata, jenis jeda, mulai, selesai]`, dalam waktu rekaman 
 Isi `Z` di `rencana.py`, satu baris per gambar:
 
 ```
-(waktu mulai, 'adegan', [x0,y0,zoom0, x1,y1,zoom1], 'transisi', fokus potret, 'posisi landscape', 'posisi potret', 'kalimat')
+(waktu mulai, 'adegan', 'KODE,x,y', 'transisi', fokus potret, 'posisi landscape', 'posisi potret', 'kalimat')
 ```
 
 - Waktu mulai diletakkan di jeda sebelum kata pertama kalimat itu, selisih maksimal 7 detik.
@@ -33,7 +33,7 @@ Isi `Z` di `rencana.py`, satu baris per gambar:
 
 Jalankan `python puisi/10-judul-puisi/rencana.py`. Skrip menulis `urut.js` dan `lines.js`, lalu mencetak jumlah gambar serta durasi terpanjang (harus 7 atau kurang).
 
-Sebelum menggambar, beri tiap baris satu emosi dan satu gerak dari `ekspresi-gerak.md`, lalu cek jumlah minimalnya.
+Sebelum menggambar, beri tiap baris satu emosi dan satu gerak dari `ekspresi-gerak.md`, lalu cek jumlah minimalnya. Beri juga satu angle atau gerakan kamera dari `kamera.md` dan isi `PUNCAK` dengan adegan kalimat terkuat. Skrip berhenti bila kameranya belum beragam.
 
 ## 4. Gambar adegan
 

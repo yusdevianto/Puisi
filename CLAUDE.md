@@ -8,10 +8,11 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 
 1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik. Untuk gaya Senja baca juga `panduan/gaya-senja.md`
 2. `panduan/ekspresi-gerak.md`: ekspresi wajah dan gerak tokoh untuk kedua gaya, wajib dipakai supaya video tidak monoton
-3. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
-4. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
-5. `panduan/musik.md`: daftar musik, lisensi, dan giliran
-6. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
+3. `panduan/kamera.md`: 8 angle, 6 gerakan kamera, dan aturan variasinya untuk kedua gaya, wajib dipakai
+4. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
+5. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
+6. `panduan/musik.md`: daftar musik, lisensi, dan giliran
+7. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
 
 ## Aturan yang paling sering terlupa
 
@@ -20,6 +21,7 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 - Gambar berganti setelah kalimat selesai, **maksimal 7 detik**, dan isinya pas dengan kalimat yang dibacakan.
 - **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
 - **Ekspresi dan gerak harus beragam**: minimal 10 ekspresi dan 5 jenis gerak per puisi, dan minimal sepertiga gambar bertokoh memakai gerak berurutan.
+- **Angle dan gerakan kamera harus beragam**: kode yang sama tidak berturut-turut, minimal 6 angle dan 4 gerakan per puisi, kalimat terkuat selalu gambar dekat. Angle digambar di adegannya, bukan hanya zoom.
 - Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.
 - Thumbnail dibuat sekaligus dengan videonya: satu untuk tiap video.
 - Kirim tiap video begitu jadi, jangan ditahan sampai semuanya selesai.
