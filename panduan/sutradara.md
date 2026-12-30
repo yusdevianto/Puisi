@@ -36,6 +36,8 @@ Satu pengatur yang menyelaraskan **emosi, gambar, ekspresi, gerak, kamera, trans
 | `raut` | Ekspresi dari `ekspresi-gerak.md` (atau `gaya-senja.md`). `'-'` = tidak ada tokoh di gambar |
 | `gerak` | Gerak dari `ekspresi-gerak.md`; `'diam'` = hanya kedip dan napas |
 | `sfx` | Lihat `sfx.md` |
+| `depan` | Benda di depan kamera, lihat `kedalaman.md`; `'-'` = tidak ada |
+| `cahaya` | Boleh kosong: mengikuti `emosi`. Untuk mengatur sendiri lihat `kedalaman.md` |
 | `gambar` | Isi adegan dalam satu kalimat |
 
 `MUSIK` di atas `Z` memakai nama dari `musik.md`. `susun` mengisinya menurut giliran di `riwayat.md`; tulis di `video.json` bagian `musik` lebih dulu bila pemilik memilih sendiri.
@@ -46,8 +48,9 @@ Satu pengatur yang menyelaraskan **emosi, gambar, ekspresi, gerak, kamera, trans
 - Ekspresi: minimal 10 jenis (lebih sedikit untuk puisi pendek), tidak sama berturut-turut, dan memang ada di gaya itu.
 - Gerak: minimal sepertiga gambar bertokoh, minimal 5 jenis, gerak siap pakai paling banyak 2 kali, dan selesai sebelum gambar berganti.
 - SFX: aturan di `sfx.md`.
+- Benda depan dan cahaya: aturan di `kedalaman.md`.
 - Gambar paling lama 7 detik.
-- `npm run sutradara -- 12` juga membandingkan `d1.js` dengan arahannya: adegan yang belum digambar, serta raut atau gerak yang tidak dipakai di kodenya.
+- `npm run sutradara -- 12` juga membandingkan `d1.js` dengan arahannya: adegan yang belum digambar, serta raut, gerak, atau benda depan yang tidak dipakai di kodenya.
 
 ## Musik otomatis
 
@@ -57,4 +60,4 @@ Volume campuran ada di `video.json` bagian `campur`: `musik` .66 dan `sfx` 0,6 (
 
 ## File
 
-`alat/sutradara.py` (perancang dan pemeriksa), `alat/emosi.py` (kamus emosi dan kata ke SFX; tambah kata baru di sini), `alat/musik/otomatis.py`, `alat/sfx/`, `alat/sutradara.js` (perintah dan papan).
+`alat/sutradara.py` (perancang dan pemeriksa), `alat/kedalaman.py` (cahaya dan benda depan), `alat/emosi.py` (kamus emosi dan kata ke SFX; tambah kata baru di sini), `alat/musik/otomatis.py`, `alat/sfx/`, `alat/sutradara.js` (perintah dan papan).
