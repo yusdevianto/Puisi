@@ -1,6 +1,6 @@
 # Riwayat
 
-**Giliran musik berikutnya: rotasi nomor 5, Fajar** (kecuali pemilik memilih lain).
+**Giliran musik berikutnya: rotasi nomor 2, Embun** (kecuali pemilik memilih lain).
 
 | No | Puisi | Musik | Cuplikan | Tokoh yang sudah dipakai |
 |---|---|---|---|---|
@@ -13,6 +13,8 @@
 | 07 | Rumah yang Sering Kita Lupa Syukuri | Piano 2, Untuk Ivanka | 4 | Istri rambut bob gaun kuning, suami berkumis hoodie pink, anak perempuan berkuncir, anak laki-laki ikal, kucing kuning |
 | 08 | Ternyata Aku Salah Memercayaimu (gaya **Senja**) | Piano 7, Prelude Duka (pilihan pemilik) | 3 | Gadis kuncir kuda pita pink sweter kuning rok merah, laki-laki ikal hoodie biru, perempuan lain rambut cokelat sweter ungu |
 | 09 | Bodohnya Aku yang Terlalu Mencintaimu (gaya **Senja**) | Rotasi 4, Doa | 3 | Perempuan rambut panjang bando kuning kardigan biru rok kuning, laki-laki sweter marun, dua teman perempuan berambut bob |
+| 10 | Sebelum Tahun Ini Pergi (gaya **Senja**) | Rotasi 5, Fajar | 3 | Istri rambut panjang tanpa bando kardigan sage rok terakota, suami kemeja krem-zaitun, anak perempuan bob sweter koral, anak laki-laki baju biru laut, orang tua rambut abu (kardigan mauve & kemeja cokelat), sahabat sweter mustard |
+| 11 | Ternyata Menjadi Dewasa Tidak Seindah yang Kubayangkan (gaya **Senja**) | Rotasi 1, Surat Terakhir | 3 | Perempuan dewasa bob kardigan karamel rok biru laut gelap, anak perempuan rambut panjang pita oranye baju kuning rok merah bata, ayah kemeja biru keabu-abuan, ibu kardigan dusty rose, teman laki-laki sweter zaitun, teman perempuan sweter aprikot |
 
 ## Catatan
 

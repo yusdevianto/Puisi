@@ -43,8 +43,35 @@ Contoh lengkap: `puisi/08-*/` (4:41) dan `puisi/09-*/` (10:28, 177 adegan).
   - `baju`, `rok`, `celana`: tiga warna (dasar, terang, gelap). `kardigan:1` baju terbuka di depan, `kerah:1` berkerah, `cw:1` badan laki-laki, `kk` warna kaki, `sz` ukuran.
   - Bentuk rambut atau pakaian lain: tambahkan pilihan baru di `rig.js` tanpa mengubah yang lama, lalu `npm run cek -- 08 09`.
 - `pose`: berdiri, jalan, lari, duduk, lantai, peluklutut, berlutut, bersila. `v`: samping (bawaan), `depan`, `belakang`. `tua:1` memutihkan rambut (tampak belakang).
-- `raut`: tenang, senyum, bahagia, sedih, pejam, nangis, bicara, kaget, marah, damai, isak.
+- `raut`:
+  - **Dasar (11):** `tenang`, `senyum`, `bahagia`, `sedih`, `pejam`, `nangis`, `bicara`, `kaget`, `marah`, `damai`, `isak`.
+  - **Upgrade ekspresif (12):** `lega` (tarik napas panjang), `rindu` (lirik lembut), `cemas` (alis berkerut + keringat), `lelah` (kelopak sayu + kantung mata), `takjub` (mata berbinar + kilau + mulut "o"), `malu` (pipi merona penuh), `kecewa` (kelopak berat + bibir turun), `terharu` (mata berkaca-kaca + senyum), `bingung` (alis miring + tanda `?`), `tekad` (fokus mantap), `pasrah` (mata setengah tenang), `harap` (berbinar naik + senyum optimis).
+- **Gerakan tubuh hidup (opsional, tidak mengubah puisi lama):**
+  - `kedip: 1` — kedip mata alami otomatis tiap ~3,4 detik (ringan, tanpa melukis ulang cat air).
+  - `napas: 1.6` — penguat gerak napas dada & bahu.
+  - `ayun: 3` — ayunan lembut rok/kuncir mengikuti emosi & angin.
+  - `gestur`: `usapAirMata`, `pelukDada`, `lambai`, `tengadah`, `tunjukJauh`, `napasPanjang`.
+  - `jalanHidup({...})` — siklus jalan 2 fase kaki bergantian + ayunan lengan berlawanan + bob kepala + kedip otomatis.
 - `orang()` memberi `.tg` dan `.tj` (letak tangan) untuk benda yang dipegang.
+
+## Angle & Gerakan Kamera Sinematik (Upgrade)
+
+`mesin.js` mendukung opsi kamera opsional di elemen ke-3 `SHOTS` (`SHOTS[i][2]`): `{rot0, rot1, drift, orb:[a,b], dolly:[a,b], ease}`. Bila kosong (`{}`), perilaku identik 100% dengan puisi 08–11.
+
+| Kode `kam()` | Efek & Kapan Dipakai |
+|---|---|
+| `I` / `O` / `G` / `H` | Zoom in, zoom out, pan kanan, pan kiri standar |
+| `WIDE` | Establishing wide shot (`1.0 → 1.04`) — awal bait, kesepian, skala alam luas |
+| `CU` / `ECU` | Close-up wajah (`1.38 → 1.54`) / Extreme close-up detail tangan/mata (`1.72 → 1.92`) |
+| `OTS` | Over-the-shoulder — melihat rumah, masa depan, atau tokoh lain |
+| `LOW` / `HIGH` | Mendongak naik (harapan, megah) / Menunduk turun (rentan, lelah, kecil) |
+| `DUTCH` | Miring ±4,5° (`rot0/rot1`) — gelisah, bingung, pikiran berat |
+| `TILT_UP` / `TILT_DOWN` | Sapu vertikal kaki→langit (doa/cita-cita) atau langit→tokoh (merenung) |
+| `PULL` / `PUSH` | Pull-back reveal (`1.42 → 1.02`) atau slow push-in (`1.02 → 1.38`) untuk klimaks |
+| `TRACK` | Lateral tracking sejajar tokoh berjalan + parallax lebih terasa |
+| `DRIFT` | Ayunan kamera bernapas organik (`drift: 1`) — hangat, intim, nostalgia |
+| **`ORBIT`** | Mengitari titik fokus dengan parallax berlapis (`orb: [-0.8, 0.8]`) — kesan 3D hidup |
+| **`DOLLY`** | Dolly zoom / efek Vertigo (`dolly: [-0.7, 0.7]`) — latar membesar/mengecil berlawanan arah tokoh saat sadar/kaget/kehilangan |
 
 ## Pelajaran
 

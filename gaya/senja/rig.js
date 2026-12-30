@@ -152,19 +152,120 @@ function orang(o){const W=TOKOH[o.siapa||'dia'],P=POSE[o.pose||'berdiri'],K=o.K|
  const naf=t=>`translate(0 ${X_(nf(t))})`,xL=dd?-(cw?36:31):-2,xR=dd?(cw?36:31):4,yS=sh[1];
  const kepG=t=>`translate(0 ${X_(nf(t)*1.15)}) ${put_((o.angguk?o.angguk(t):1.3*Math.sin(t*1.25+f))*zn,...kpP)}`;
  const kep=(fn)=>L=>L.di(lh[0],lh[1]+(kp=='depan'?7:0),W.sz*(o.kz||1),(o.nod||0),0,fn);
- if(!dd)lek('jauh',L=>lengan(L,W,sh[0]+8,yS,B,o.U||'lepas',{redup:1}),t=>naf(t)+(o.gB?' '+put_(o.gB(t)*zn,...pt(sh[0]+8,yS)):''));
- if(!o.tanpaKaki)lek('kaki',L=>{const kx=dd?15:4,b=dd?(-kx):-6;kaki(L,W,hx+b,hip,K[1],cw);kaki(L,W,hx+(dd?kx:4),hip,K[0],cw);if(!cw)rok(L,hx,hip,K,W,o.siapa=='lain'?['#9a6b9f','#d9a7bd','#5a3560']:W.rok,{pj:o.pj})},o.gK);
- if(W.rb){if(W.rb!='pendek'&&kp!='belakang')lek('rb',kep(L=>rambut9(L,W,kp,1)),kepG)}
- if(o.siapa=='lain'&&kp=='depan')lek('rb',kep(L=>{const B=kur('-50,-60 -56,-30 -60,0 -54,30 !-46,48 -30,38 !-14,46 0,36 !16,46 30,38 !48,48 54,30 60,0 56,-30 50,-60 30,-90 -30,-90');L.isi(B,'#b5663f','#7a3b34',[0,-60,0,40],1.8);for(const q of['-44,-20 -48,8 -42,36','44,-20 48,8 42,36','-34,-10 -34,16 -26,34','34,-10 34,16 26,34'])L.garis(kur(q,0),1.4,'#5b2a28',{op:.7,cara:'dalam'})}),kepG);
- if(o.siapa=='lain'&&kp=='sisi')lek('rb',kep(L=>rambutD(L,1)),t=>kepG(t));
- lek('badan',L=>badan(L,W,hx,hip,lean,o.siapa,v),naf);
- if(dd)for(const[i,x,q]of[[0,xL,B],[1,xR,A]])lek('l'+i,L=>i?lengan(L,W,x,yS+4,q,o.T||'lepas'):L.di(x,yS+4,1,0,1,L=>lengan(L,W,0,0,q,o.U||'lepas')),t=>naf(t)+(i&&o.gA?' '+put_(o.gA(t)*zn,...pt(x,yS+4)):''));
+ // Dukungan gestur & ekspresi baru (opsional, 100% aman untuk puisi lama)
+ const _gs=o.gestur&&typeof GESTUR!='undefined'?GESTUR[o.gestur]:null;
+ const _A=o.A||(_gs&&_gs.A)||A,_B=o.B||(_gs&&_gs.B)||B,_T=o.T||(_gs&&_gs.T)||'lepas',_U=o.U||(_gs&&_gs.U)||'lepas';
+ const _r=_gs&&!o.raut?_gs.raut:r,_gA=o.gA||(_gs&&_gs.gA),_gB=o.gB||(_gs&&_gs.gB),_ang=o.angguk||(_gs&&_gs.angguk);
+ const _nf=o.napas?o.napas:1,_nfF=t=>nf(t)*_nf;
+ const _naf=t=>`translate(0 ${X_(_nfF(t))})`;
+ const _kepG=t=>`translate(0 ${X_(_nfF(t)*1.15)}) ${put_((_ang?_ang(t):1.3*Math.sin(t*1.25+f))*zn,...kpP)}`;
+ if(!dd)lek('jauh',L=>lengan(L,W,sh[0]+8,yS,_B,_U,{redup:1}),t=>_naf(t)+(_gB?' '+put_(_gB(t)*zn,...pt(sh[0]+8,yS)):''));
+ if(!o.tanpaKaki)lek('kaki',L=>{const kx=dd?15:4,b=dd?(-kx):-6;kaki(L,W,hx+b,hip,K[1],cw);kaki(L,W,hx+(dd?kx:4),hip,K[0],cw);if(!cw)rok(L,hx,hip,K,W,o.siapa=='lain'?['#9a6b9f','#d9a7bd','#5a3560']:W.rok,{pj:o.pj})},o.gK||(o.ayun?t=>put_(o.ayun*Math.sin(t*1.6+f)*zn,...pt(hx,hip)):undefined));
+ if(W.rb){if(W.rb!='pendek'&&kp!='belakang')lek('rb',kep(L=>rambut9(L,W,kp,1)),_kepG)}
+ if(o.siapa=='lain'&&kp=='depan')lek('rb',kep(L=>{const B=kur('-50,-60 -56,-30 -60,0 -54,30 !-46,48 -30,38 !-14,46 0,36 !16,46 30,38 !48,48 54,30 60,0 56,-30 50,-60 30,-90 -30,-90');L.isi(B,'#b5663f','#7a3b34',[0,-60,0,40],1.8);for(const q of['-44,-20 -48,8 -42,36','44,-20 48,8 42,36','-34,-10 -34,16 -26,34','34,-10 34,16 26,34'])L.garis(kur(q,0),1.4,'#5b2a28',{op:.7,cara:'dalam'})}),_kepG);
+ if(o.siapa=='lain'&&kp=='sisi')lek('rb',kep(L=>rambutD(L,1)),t=>_kepG(t));
+ lek('badan',L=>badan(L,W,hx,hip,lean,o.siapa,v),_naf);
+ if(dd)for(const[i,x,q]of[[0,xL,_B],[1,xR,_A]])lek('l'+i,L=>i?lengan(L,W,x,yS+4,q,_T):L.di(x,yS+4,1,0,1,L=>lengan(L,W,0,0,q,_U)),t=>_naf(t)+(i&&_gA?' '+put_(_gA(t)*zn,...pt(x,yS+4)):(!i&&_gB?' '+put_(_gB(t)*zn,...pt(x,yS+4)):'')));
  // kepala
- if(W.rb)lek('kep',kep(L=>{if(kp=='sisi'){kulitS(L);mukaS(L,r);if(cw)L.garis(kur('24,-51 29,-55 34.6,-55',0),1.6,T1)}else if(kp=='depan')mukaD(L,r,cw);rambut9(L,W,kp,0);o.tua&&kp=='belakang'&&uban(L,cw?41:46)}),kepG);
- else if(kp=='sisi'){if(cw)lek('kep',kep(L=>kepalaB(L,r)),kepG);else if(o.siapa=='lain')lek('kep',kep(L=>{kulitS(L);mukaS(L,r);rambutD(L)}),kepG);
-  else{const kq=[];kep(L=>{kq.push(L.m)});const p0=(()=>{const L=new Kv();let q;G(L,L=>kep(L=>{q=L.q([-46,-74])})(L));return q})();lek('kun',kep(L=>L.di(-46,-74,1,o.kun||0,0,kuncir)),t=>kepG(t)+' '+put_((2.6*Math.sin(t*2.2-.5+f)+(o.angin||0))*zn,...p0));lek('kep',kep(L=>{kulitS(L);mukaS(L,r);rambutG(L);if(!o.tanpaPita)L.di(-42,-74,1,0,0,L=>pita(L))}),kepG)}}
- else if(kp=='depan')lek('kep',kep(L=>{if(cw)kepalaBD(L,r);else if(o.siapa=='lain'){mukaD(L,r);const R=kur('!-46,-20 -54,-66 -44,-100 -20,-118 4,-121 30,-114 48,-94 54,-64 !46,-20 42,-56 28,-82 !4,-100 -10,-82 -34,-70 -42,-50');L.isi(R,'#8e4738','#c97a4c',[-30,-40,20,-120],1.9)}else{L.di(40,-88,.95,-18,1,kuncir);kepalaGD(L,r);L.di(44,-92,1.05,0,1,L=>pita(L))}}),kepG);
- else{lek('kep',kep(L=>{cw?kepalaBB(L):kepalaGB(L);o.tua&&uban(L,cw?41:46)}),kepG);if(!cw){const p0=(()=>{const L=new Kv();let q;G(L,L=>kep(L=>{q=L.q([0,-78])})(L));return q})();lek('kun',kep(L=>L.di(0,-78,1,0,0,L=>{kuncirB(L);o.tua&&uban(L,20,45,70);L.di(0,-2,1.15,0,0,L=>pita(L))})),t=>kepG(t)+' '+put_(2.2*Math.sin(t*2-.5+f)+(o.angin||0),...p0))}}
- if(!dd&&!o.tanpaA)lek('dekat',L=>lengan(L,W,sh[0]-3,yS+2,A,o.T||'lepas'),t=>naf(t)+(o.gA?' '+put_(o.gA(t)*zn,...pt(sh[0]-3,yS+2)):''));
- E.tg=(()=>{const x=dd?xR:sh[0]-3,y=yS+(dd?4:2),e=ku(x,y,A[0],W.la[0]),w=ku(...e,A[1],W.la[1]+14);return pt(...w)})();E.tj=(()=>{const x=dd?xL:sh[0]+8,y=yS+(dd?4:0),e=ku(0,0,B[0],W.la[0]),w=ku(...e,B[1],W.la[1]+14);return pt(x+(dd?-w[0]:w[0]),y+w[1])})();E.lh=kpP;return E}
+ if(W.rb)lek('kep',kep(L=>{if(kp=='sisi'){kulitS(L);if(RAUT_BARU[_r])mukaSBaru(L,_r);else mukaS(L,_r);if(cw)L.garis(kur('24,-51 29,-55 34.6,-55',0),1.6,T1)}else if(kp=='depan'){if(RAUT_BARU[_r])mukaDBaru(L,_r,cw);else mukaD(L,_r,cw)}rambut9(L,W,kp,0);o.tua&&kp=='belakang'&&uban(L,cw?41:46)}),_kepG);
+ else if(kp=='sisi'){if(cw)lek('kep',kep(L=>kepalaB(L,_r)),_kepG);else if(o.siapa=='lain')lek('kep',kep(L=>{kulitS(L);if(RAUT_BARU[_r])mukaSBaru(L,_r);else mukaS(L,_r);rambutD(L)}),_kepG);
+  else{const kq=[];kep(L=>{kq.push(L.m)});const p0=(()=>{const L=new Kv();let q;G(L,L=>kep(L=>{q=L.q([-46,-74])})(L));return q})();lek('kun',kep(L=>L.di(-46,-74,1,o.kun||0,0,kuncir)),t=>_kepG(t)+' '+put_(((o.ayun?o.ayun*1.4:2.6)*Math.sin(t*2.2-.5+f)+(o.angin||0))*zn,...p0));lek('kep',kep(L=>{kulitS(L);if(RAUT_BARU[_r])mukaSBaru(L,_r);else mukaS(L,_r);rambutG(L);if(!o.tanpaPita)L.di(-42,-74,1,0,0,L=>pita(L))}),_kepG)}}
+ else if(kp=='depan')lek('kep',kep(L=>{if(cw)kepalaBD(L,_r);else if(o.siapa=='lain'){if(RAUT_BARU[_r])mukaDBaru(L,_r);else mukaD(L,_r);const R=kur('!-46,-20 -54,-66 -44,-100 -20,-118 4,-121 30,-114 48,-94 54,-64 !46,-20 42,-56 28,-82 !4,-100 -10,-82 -34,-70 -42,-50');L.isi(R,'#8e4738','#c97a4c',[-30,-40,20,-120],1.9)}else{L.di(40,-88,.95,-18,1,kuncir);kepalaGD(L,_r);L.di(44,-92,1.05,0,1,L=>pita(L))}}),_kepG);
+ else{lek('kep',kep(L=>{cw?kepalaBB(L):kepalaGB(L);o.tua&&uban(L,cw?41:46)}),_kepG);if(!cw){const p0=(()=>{const L=new Kv();let q;G(L,L=>kep(L=>{q=L.q([0,-78])})(L));return q})();lek('kun',kep(L=>L.di(0,-78,1,0,0,L=>{kuncirB(L);o.tua&&uban(L,20,45,70);L.di(0,-2,1.15,0,0,L=>pita(L))})),t=>_kepG(t)+' '+put_(2.2*Math.sin(t*2-.5+f)+(o.angin||0),...p0))}}
+ if(!dd&&!o.tanpaA)lek('dekat',L=>lengan(L,W,sh[0]-3,yS+2,_A,_T),t=>_naf(t)+(_gA?' '+put_(_gA(t)*zn,...pt(sh[0]-3,yS+2)):''));
+ // Kedip mata alami otomatis (hanya aktif jika o.kedip diset, tidak mengubah puisi lama)
+ if(o.kedip&&kp!='belakang'){const _mp=pt(lh[0]+(kp=='depan'?0:28*W.sz),lh[1]+(kp=='depan'?-46*W.sz:-41*W.sz));E.push(kedipOverlay(_mp[0],_mp[1],S*W.sz,kp=='depan',o.d??.8,f))}
+ E.tg=(()=>{const x=dd?xR:sh[0]-3,y=yS+(dd?4:2),e=ku(x,y,_A[0],W.la[0]),w=ku(...e,_A[1],W.la[1]+14);return pt(...w)})();E.tj=(()=>{const x=dd?xL:sh[0]+8,y=yS+(dd?4:0),e=ku(0,0,_B[0],W.la[0]),w=ku(...e,_B[1],W.la[1]+14);return pt(x+(dd?-w[0]:w[0]),y+w[1])})();E.lh=kpP;return E}
 const X_=v=>(v*KS).toFixed(2),put_=(a,x,y)=>`rotate(${a.toFixed(3)} ${X_(x)} ${X_(y)})`,ges_=(x,y)=>`translate(${X_(x)} ${X_(y)})`,skl_=(s,x,y,sy=s)=>`translate(${X_(x)} ${X_(y)}) scale(${s.toFixed(4)} ${sy.toFixed(4)}) translate(${X_(-x)} ${X_(-y)})`;
+
+// ================= UPGRADE SKILL: 12 EKPRESI BARU + GESTUR + JALAN HIDUP + KEDIP =================
+// 100% additive: tidak mengubah 11 ekspresi lama maupun puisi 08-11.
+const RAUT_BARU={
+ lega:    ['tutup',       'lega',    'lembut', 0.65, 'napas'],
+ rindu:   ['lirik_kanan', 'sedih',   'lembut', 0.70, ''],
+ cemas:   ['lebar',       'cemas',   'getir',  0.45, 'keringat'],
+ lelah:   ['lelah',       'sedih',   'datar',  0.35, 'kantung'],
+ takjub:  ['binar',       'naik',    'o',      0.75, 'kilau'],
+ malu:    ['lirik_kiri',  'biasa',   'senyum', 1.00, 'garispipi'],
+ kecewa:  ['setengah',    'sedih',   'sedih',  0.30, ''],
+ terharu: ['berkaca',     'sedih',   'senyum', 0.90, ''],
+ bingung: ['buka',        'bingung', 'miring', 0.50, 'tanya'],
+ tekad:   ['buka',        'tekad',   'lembut', 0.55, ''],
+ pasrah:  ['setengah',    'lega',    'datar',  0.30, ''],
+ harap:   ['binar',       'naik',    'senyum', 0.80, 'kilau'],
+};
+function mukaDBaru(L,r,cowok){
+ const[m,a,u,pipi,fx]=RAUT_BARU[r],Y=-54;
+ const F=kur('-41,-68 -41,-48 -37,-30 -24,-14 0,-6 24,-14 37,-30 41,-48 41,-68 30,-98 0,-106 -30,-98');
+ for(const s of[-1,1])L.isi(bulat(s*42,-50,6.5,10),'#f3b896','#e79c80',[s*36,-50,s*48,-44],1.5);
+ L.isi(F,KULIT,'#fcdcb0',[-20,-80,20,-20],1.8,T1,{ragam:.12,tepi:.1});
+ L.cat(kur('-40,-90 40,-90 40,-70 20,-64 -20,-64 -40,-70'),'#e3a183',{cara:'dalam',op:.55,buram:3,tepi:0});
+ for(const s of[-1,1]){
+  L.cat(bulat(s*25,-36,9.5+(pipi>.85?2.5:0),5.8),'#ee8366',{cara:'dalam',op:pipi*.85,buram:2.4,tepi:0});
+  if(fx=='garispipi')for(const d of[-4,0,4])L.garis([[s*(24+d),-33],[s*(22+d),-39]],1,'#d9586a',{op:.75,cara:'dalam'});
+  const x=s*17,AL={biasa:[[-7,-1],[0,-3.4],[7,-1]],sedih:[[-7,-4.6],[0,-2.4],[8,2.2]],naik:[[-7,-3.5],[0,-7],[7,-3.5]],cemas:[[-8,-2],[0,-5],[8,2.6]],lega:[[-7,-1.5],[0,-4],[7,-2.2]],tekad:[[-8,1.8],[0,-2.4],[7,-3.6]],bingung:s<0?[[-7,-1],[0,-1.5],[7,-1]]:[[-7,-3],[0,-7],[7,-2]]}[a];
+  L.garis(kur(AL.map(q=>`${x+s*q[0]},${Y-14+q[1]}`).join(' '),0),cowok?2.1:1.65,T1);
+  if(fx=='kantung')L.garis(kur(`${x-5},${Y+13} ${x},${Y+14.5} ${x+5},${Y+13}`,0),1,'#9c6864',{op:.65,cara:'dalam'});
+  if(m=='buka'||m=='lebar'||m=='binar'||m=='berkaca'||m=='lirik_kiri'||m=='lirik_kanan'){
+   const q=m=='lebar'?1.5:m=='binar'?1.1:0,dx=m=='lirik_kiri'?-2.2:m=='lirik_kanan'?2.2:0,dy=m=='berkaca'?.5:0;
+   L.cat(bulat(x+dx,Y+3+dy,m=='lebar'?3.8:4.2,6.4+q),'#3a2220',{ke:'#6f4030',arah:[x+dx,Y-2,x+dx,Y+9],goyang:.1,tepi:0});
+   if(m=='binar'){L.cat(bulat(x+dx-1.5,Y-.2,2,2.4),'#fffdf2',{cara:'dalam',goyang:0,tepi:0});L.cat(bulat(x+dx+1.6,Y+5.5,1.2,1.4),'#ffe9b0',{cara:'dalam',goyang:0,tepi:0});L.cat(bulat(x+dx-.6,Y+6.8,.8,.9),'#fffdf2',{cara:'dalam',goyang:0,tepi:0})}
+   else if(m=='berkaca'){L.cat(bulat(x+dx-1.4,Y+.2,1.8,2.1),'#fffaf0',{cara:'dalam',goyang:0,tepi:0});L.garis(kur(`${x-6.2},${Y+8.6} ${x},${Y+10.5} ${x+6.2},${Y+8.6}`,0),2.5,'#e8f4ff',{op:.9,cara:'dalam'});L.garis(kur(`${x-5.8},${Y+9.6} ${x},${Y+11.1} ${x+5.8},${Y+9.6}`,0),.9,'#8aaec8',{op:.6,cara:'dalam'});if(s==1)airS(L,`${x+1.5},${Y+10} ${x+2},${Y+17} ${x+1.2},${Y+22}`,1.6)}
+   else{L.cat(bulat(x+dx-1.3,Y,1.5,2),'#fffaf0',{cara:'dalam',goyang:0,tepi:0});L.cat(bulat(x+dx+1.3,Y+6,.9,1.1),'#fbe3cf',{cara:'dalam',goyang:0,tepi:0})}
+   L.garis(kur(`${x-6.6},${Y-1} ${x},${Y-5.6-q} ${x+6.6},${Y-1}`,0),2,T1);if(!cowok)L.garis([[x+s*6.2,Y-1.4],[x+s*9.4,Y-4.2]],1.25,T1);
+  }else if(m=='setengah'||m=='lelah'){
+   L.cat(bulat(x,Y+5.5,4,3.8),'#3a2220',{ke:'#6f4030',arah:[x,Y+2,x,Y+9],goyang:.1,tepi:0});L.cat(bulat(x-1.2,Y+5,1.1,1.3),'#fffaf0',{cara:'dalam',goyang:0,tepi:0});
+   L.cat(kur(`${x-7},${Y-2} ${x+7},${Y-2} ${x+7},${Y+4.2} ${x},${Y+4.8} ${x-7},${Y+4.2}`),KULIT,{cara:'dalam',tepi:0,goyang:0});L.garis(kur(`${x-6.8},${Y+3.8} ${x},${Y+4.8} ${x+6.8},${Y+3.8}`,0),2,T1);
+   if(m=='lelah')L.garis(kur(`${x-6},${Y+1.4} ${x+6},${Y+1.4}`,0),.9,'#9c6c60',{op:.55});
+  }else{const q=(r=='lega'||r=='harap')?-1.4:1;L.garis(kur(`${x-6.8},${Y+2.5} ${x},${Y+2.5+3.8*q} ${x+6.8},${Y+2.5}`,0),1.95,T1);L.garis([[x+s*6,Y+2],[x+s*8.6,Y+2+2.4*q]],1.1,T1)}
+ }
+ L.garis(kur('-1.6,-37 1.4,-35 3,-37.4',0),1.2,T1,{op:.8});
+ const MU={datar:'-5.2,-23.5 0,-23 5.2,-23.5',senyum:'-7.5,-26 0,-20.2 7.5,-26',lembut:'-6.2,-24.6 0,-21.4 6.2,-24.6',sedih:'-6.4,-20.2 0,-24.8 6.4,-20.2',getir:'-6.8,-21.2 -3,-23.2 0,-21.4 3,-23.2 6.8,-21.2',miring:'-5,-22 1,-23 6.2,-25.2'}[u];
+ if(MU)L.garis(kur(MU,0),1.75,T1);else{const P=u=='o'?bulat(0,-21.8,3.6,4.6):bulat(0,-22,4,3.6);L.cat(P,'#a3423f',{goyang:.1}).garisT(P,1.45,T1)}
+ if(fx=='keringat')L.isi(kur('!33,-76 37,-64 33,-59 29,-64'),'#d8ecff','#7fa8d4',[31,-72,36,-60],1.2,'#3a5388');
+ else if(fx=='napas'){L.garis(kur('14,-21 22,-18 28,-14',0),1.6,'#fffdf5',{op:.85});L.garis(kur('16,-16 24,-12',0),1.2,'#fffdf5',{op:.65})}
+ else if(fx=='kilau')for(const[bx,by,rr]of[[-58,-90,6],[60,-84,5]]){L.garis([[bx-rr,by],[bx+rr,by]],2.1,'#f2a936');L.garis([[bx,by-rr],[bx,by+rr]],2.1,'#f2a936')}
+ else if(fx=='tanya'){L.garis(kur('58,-96 61,-103 68,-101 67,-94 63,-90 63,-85',0),2.8,'#6d423c');L.cat(bulat(63,-80,2),'#6d423c',{tepi:0})}
+}
+function mukaSBaru(L,r){
+ const[m,a,u,pipi,fx]=RAUT_BARU[r];
+ const AL={biasa:'25,-50.4 29,-54 34,-54.6',sedih:'23,-48 29,-53.6 35.4,-57.4',cemas:'23,-49 29,-54 35.8,-56.6',naik:'24,-54 29.6,-58.4 35,-58.6',lega:'24,-51 29.4,-54.8 34.8,-54',tekad:'24,-53 29.4,-54.8 36,-52.6',bingung:'24,-55 29.6,-58.4 35,-56'}[a]||'25,-50.4 29,-54 34,-54.6';
+ L.garis(kur(AL,0),1.55,T1);
+ if(fx=='kantung')L.garis(kur('25,-34.5 29.5,-33 33.5,-34.5',0),1,'#9c6864',{op:.65,cara:'dalam'});
+ if(m=='buka'||m=='lebar'||m=='binar'||m=='berkaca'||m=='lirik_kiri'||m=='lirik_kanan'){
+  const q=m=='lebar'?1.5:m=='binar'?1:0,dx=m=='lirik_kiri'?-1.2:m=='lirik_kanan'?1.2:0;
+  L.garis(kur(`23.6,${-40-q} 27,${-44.4-q} 33,${-47.6-q}`,0),1.65,T1);
+  L.cat(kur(`${28.8+dx},${-44-q} ${31.6+dx},${-45.4-q} ${32.4+dx},-40 ${31.4+dx},${-35.6+q} ${29+dx},${-37+q}`),T1,{goyang:0,tepi:0});
+  L.cat(bulat(30.9+dx,-42,m=='binar'?1.2:.8,m=='binar'?1.6:1.2),'#fffaf0',{goyang:0,tepi:0,cara:'dalam'});
+  if(m=='berkaca'){L.garis(kur('25,-35.6 30,-34.4 34,-35.6',0),2.2,'#e8f4ff',{op:.9,cara:'dalam'});airS(L,'29.2,-34.6 28.4,-26 27,-19',1.6)}
+ }else if(m=='setengah'||m=='lelah'){
+  L.cat(bulat(30.6,-39.5,2.4,2.8),T1,{goyang:0,tepi:0});L.garis(kur('23.6,-40.6 28.6,-39.8 34,-41',0),1.8,T1);
+ }else{
+  const q=(r=='lega'||r=='harap')?-1.2:1;L.garis(kur(`23,${-40-q} 28,${-39+1.6*q} 33.6,${-40-q}`,0),1.75,T1);
+ }
+ const MU={datar:'32,-18 35,-17 38,-18',senyum:'29.6,-20.4 33.4,-16 39.4,-18.6',lembut:'30.4,-19.4 34,-17.2 38.6,-19',sedih:'30.6,-14.8 34,-18 38.6,-17',getir:'30.2,-17.6 33,-16 36,-17.8 38.8,-16.4',miring:'31,-17 35,-17.6 38.6,-19.6'}[u];
+ if(MU)L.garis(kur(MU,0),1.65,T1);else{const P=bulat(35.4,-17,3.1,3.3);L.cat(P,'#a3423f',{goyang:.1}).garisT(P,1.25,T1)}
+ L.cat(bulat(25,-30,9.5,5.6),'#ee8366',{cara:'dalam',op:pipi*.85,buram:2.4,tepi:0});
+ if(fx=='keringat')L.isi(kur('!18,-56 21,-47 18,-43 15,-47'),'#d8ecff','#7fa8d4',[16,-54,20,-44],1.1,'#3a5388');
+ else if(fx=='napas')L.garis(kur('42,-16 49,-13 54,-9',0),1.5,'#fffdf5',{op:.8});
+}
+// Overlay kedip mata otomatis (ringan, tanpa melukis ulang cat air!)
+const kedipOverlay=(x,y,s,depan,d=.8,f=0)=>hidup(d,t=>{const p=(t+f*.7)%3.4;if(p>3.22&&p<3.38){const w=10*s*KS,h=7*s*KS;return depan?`<g stroke="${T1}" stroke-width="${(2.6*s).toFixed(1)}" fill="none" stroke-linecap="round"><path d="M${XX(x-17*s)-w} ${XX(y)}Q${XX(x-17*s)} ${XX(y+h)} ${XX(x-17*s)+w} ${XX(y)}"/><path d="M${XX(x+17*s)-w} ${XX(y)}Q${XX(x+17*s)} ${XX(y+h)} ${XX(x+17*s)+w} ${XX(y)}"/></g>`:`<path d="M${XX(x-w*.7)} ${XX(y)}Q${XX(x)} ${XX(y+h)} ${XX(x+w*.7)} ${XX(y)}" stroke="${T1}" stroke-width="${(2.5*s).toFixed(1)}" fill="none" stroke-linecap="round"/>`}return''});
+// Preset gestur cerita (pakai: O({siapa:'dv',x:672,gestur:'usapAirMata',kedip:1}))
+const GESTUR={
+ usapAirMata:{raut:'nangis',nod:12,lean:6,A:[82,162],B:[12,24],T:'buka',gA:t=>4*Sn(t*3.2)},
+ pelukDada:  {raut:'rindu',nod:10,lean:8,A:[52,138],B:[44,126],T:'buka',gA:t=>1.6*Sn(t*1.8)},
+ lambai:     {raut:'senyum',nod:-4,lean:-2,A:[126,164],B:[-10,4],T:'buka',gA:t=>14*Sn(t*4.2)},
+ tengadah:   {raut:'harap',nod:-12,lean:-4,A:[72,134],B:[66,126],T:'buka',U:'buka',gA:t=>2*Sn(t*1.5),gB:t=>-2*Sn(t*1.5)},
+ tunjukJauh: {raut:'tekad',nod:-3,lean:4,A:[84,96],B:[-8,6],T:'tunjuk',gA:t=>1.5*Sn(t*2)},
+ napasPanjang:{raut:'lega',nod:-6,lean:-3,A:[16,28],B:[-10,6],angguk:t=>2.8*Sn(t*1.2)},
+};
+// Siklus jalan hidup (2 fase kaki bergantian + ayunan lengan berlawanan + bob kepala + kedip)
+function jalanHidup(o={}){
+ const f=o.f??(o.x||672)*.01,spd=o.kecepatan||2.6,s=o.s||1.1,d=o.d??.72;
+ const a=orang({...o,pose:'jalan',K:[[28,8],[-24,-38]],A:[-20,-4],B:[24,42],lean:4,nod:-2,gA:t=>22*Sn(t*spd+f),gB:t=>-22*Sn(t*spd+f),kedip:o.kedip??1,d});
+ const b=orang({...o,pose:'jalan',K:[[-24,-36],[28,10]],A:[24,44],B:[-20,-4],lean:4,nod:1,gA:t=>-22*Sn(t*spd+f),gB:t=>22*Sn(t*spd+f),d});
+ const bob=t=>ges_(0,-Math.abs(3.8*Sn(t*spd+f)));
+ const fa=t=>Sn(t*spd+f)>=0?1:0,fb=t=>Sn(t*spd+f)<0?1:0;
+ return[...a.map(z=>({...z,op:fa,gerak:t=>bob(t)+' '+(z.gerak?z.gerak(t):'')})),...b.filter(z=>z.n=='kaki').map(z=>({...z,op:fb,gerak:t=>bob(t)+' '+(z.gerak?z.gerak(t):'')}))];
+}

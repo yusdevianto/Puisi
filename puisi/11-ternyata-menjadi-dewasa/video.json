@@ -1,0 +1,61 @@
+{
+  "judul": "Ternyata Menjadi Dewasa Tidak Seindah yang Kubayangkan",
+  "gaya": "senja",
+  "musik": "Rotasi 1: Surat Terakhir (sampel VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0.6
+  },
+  "video": [
+    {
+      "id": "c1",
+      "file": "cuplikan-1-orang-tua-sebagai-manusia.mp4",
+      "potret": true,
+      "c0": 382.9,
+      "c1": 431.8,
+      "lim": 431.8,
+      "suaraSampai": 431.4,
+      "audio": "audio/c1.m4a"
+    },
+    {
+      "id": "c2",
+      "file": "cuplikan-2-persahabatan-sederhana.mp4",
+      "potret": true,
+      "c0": 456.55,
+      "c1": 491.05,
+      "lim": 491.05,
+      "suaraSampai": 490.2,
+      "audio": "audio/c2.m4a"
+    },
+    {
+      "id": "c3",
+      "file": "cuplikan-3-betapa-ironisnya-manusia.mp4",
+      "potret": true,
+      "c0": 1303.35,
+      "c1": 1371.5,
+      "lim": null,
+      "suaraSampai": 1367.0,
+      "audio": "audio/c3.m4a"
+    },
+    {
+      "id": "utuh",
+      "file": "ternyata-menjadi-dewasa-utuh.mp4",
+      "potret": false,
+      "c0": 0,
+      "c1": 1371.5,
+      "lim": null,
+      "suaraSampai": 1367.0,
+      "audio": "audio/utuh.m4a",
+      "crf": 24
+    }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-portrait.jpg",
+    "c2": "thumbnail-cuplikan-2-portrait.jpg",
+    "c3": "thumbnail-cuplikan-3-portrait.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}

@@ -1,8 +1,8 @@
 // MESIN SENJA: kamera, transisi, caption, dan pemuat lukisan. Dipakai bersama urut.js dan lines.js tiap puisi.
 // Lukisan dibuat oleh alat/lukis.js lalu dipasang lewat pasang(); SP[adegan] = daftar gambar per lapisan.
-let CM=[960,540,1],PORT=0,SP={},LIM=1e9,C0=-9;const END=SHOTS.at(-1)[0],TRD={c:0,x:.55,y:.7,g:.7,p:.9,h:.75,o:.7,w:.45,z:.55,n:.9};
+let CM=[960,540,1],KM={rot:0,orb:0,dl:0},PORT=0,SP={},LIM=1e9,C0=-9;const END=SHOTS.at(-1)[0],TRD={c:0,x:.55,y:.7,g:.7,p:.9,h:.75,o:.7,w:.45,z:.55,n:.9};
 const rc=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,op=(s,o)=>o>=.999?s:o<=.001?'':`<g opacity="${o.toFixed(3)}">${s}</g>`;
-const pl=(s,d)=>{const k=.4+.75*d,z=1+(CM[2]-1)*k,x=960+(CM[0]-960)*k,y=540+(CM[1]-540)*k;return`<g transform="translate(960 540) scale(${z.toFixed(5)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})">${s}</g>`};
+const pl=(s,d)=>{const k=.4+.75*d,dk=KM.dl?KM.dl*(.72-d)*1.35:0,ox=KM.orb?(0.72-d)*KM.orb*140:0,oy=KM.orb?Math.abs(KM.orb)*(0.72-d)*16:0,z=Math.max(1.001,1+(CM[2]-1)*k+dk),x=960+(CM[0]-960)*k+ox,y=540+(CM[1]-540)*k+oy,rt=KM.rot?` rotate(${(KM.rot*(.55+.45*Math.min(1,d))).toFixed(3)})`:'';return`<g transform="translate(960 540)${rt} scale(${z.toFixed(5)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})">${s}</g>`};
 const LAPIS={};
 const lapisan=n=>LAPIS[n]||(benih=7,LAPIS[n]=S[n]().flat(9).filter(Boolean));
 // untuk alat/lukis.js: rekam satu adegan -> [kunci|null], lalu lukis yang belum ada
@@ -14,9 +14,13 @@ const IM=new Map();
 const muat=async u=>{let im=IM.get(u);if(im){IM.delete(u);IM.set(u,im);return im.siap}im=new Image();im.src=u;im.siap=im.decode();IM.set(u,im);if(IM.size>70)IM.delete(IM.keys().next().value);return im.siap};
 const perlu=n=>[...(SP[n]||[]).filter(Boolean).map(s=>s.u),...(SP._kertas?[SP._kertas[0].u]:[])];
 function adeganS(n){const A=lapisan(n),G=SP[n]||[];let o='',b='',d=null;const tutup=()=>{if(b)o+=pl(b,d);b=''};A.forEach((e,i)=>{let s='';if(e.f)s=e.f(TT);else if(G[i])s=tempel(G[i],e.gerak?e.gerak(TT):'',e.op?`opacity="${cl(e.op(TT)).toFixed(3)}"`:'');if(!s)return;if(e.d!==d){tutup();d=e.d}b+=s});tutup();return o}
-function shot(i,t){const[a,n,o,cm,tr,px]=SHOTS[i],b=SHOTS[i+1][0],d0=TRD[tr]/2;TT=t-a+d0;DUR=b-a+d0+TRD[SHOTS[i+1][4]||'c']/2;PR=cl(TT/DUR);const e=.45*PR+.55*ss(0,1,PR);
- let[x0,y0,z0,x1,y1,z1]=cm;let x=x0+(x1-x0)*e+3*sin(TT*.9),y=y0+(y1-y0)*e+2.5*sin(TT*1.1+1),z=z0*Math.pow(z1/z0,e);
- if(PORT){const ox=(px||960)+(x1-x0)*.16*(e-.5);x=ox;z=1+(z-1)*.38;y=540+(y-540)*.3}z=Math.max(z,1.02);CM=[x,y,z];let s=adeganS(n);if(PORT)s=g(s,`translate(${(960-(px||960)).toFixed(1)} 0)`);
+function shot(i,t){const[a,n,o,cm,tr,px]=SHOTS[i],b=SHOTS[i+1][0],d0=TRD[tr]/2;TT=t-a+d0;DUR=b-a+d0+TRD[SHOTS[i+1][4]||'c']/2;PR=cl(TT/DUR);const e=o&&o.ease=='linear'?PR:o&&o.ease=='masuk'?PR*PR:o&&o.ease=='keluar'?1-(1-PR)*(1-PR):.45*PR+.55*ss(0,1,PR);
+ let[x0,y0,z0,x1,y1,z1]=cm;const dr=o&&o.drift||0;let x=x0+(x1-x0)*e+(3+dr*9)*sin(TT*.9),y=y0+(y1-y0)*e+(2.5+dr*7)*sin(TT*1.1+1),z=z0*Math.pow(z1/z0,e);
+ const rot=o&&(o.rot0||o.rot1)?(o.rot0||0)+((o.rot1??(o.rot0||0))-(o.rot0||0))*e:0;
+ const orb=o&&o.orb?(o.orb[0]+(o.orb[1]-o.orb[0])*e):0;
+ const dl=o&&o.dolly?(o.dolly[0]+(o.dolly[1]-o.dolly[0])*e):0;
+ const ext=rot||orb||dl?Math.abs(rot)*.022+Math.abs(orb)*.06+Math.abs(dl)*.14:0;
+ if(PORT){const ox=(px||960)+(x1-x0)*.16*(e-.5);x=ox;z=1+(z-1)*.38;y=540+(y-540)*.3}z=Math.max(z+ext,1.02);CM=[x,y,z];KM={rot:PORT?rot*.6:rot,orb:PORT?orb*.65:orb,dl};let s=adeganS(n);if(PORT)s=g(s,`translate(${(960-(px||960)).toFixed(1)} 0)`);
  if(s.includes('clipPath'))s=s.replace(/id="([\w]+)"/g,`id="$1_${i}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${i})`);return s}
 const KR='#fff3d6',GL='#3a2340';
 function mixT(A,B,k,q,w,h){const e=ss(0,1,q),cx=w/2,cy=h*.46;

@@ -30,13 +30,41 @@ contoh:o=>pl(bg(P2)+papan(P3),.15)+lantai(B3,B4,900)+pl(F('e',960,990,1.0,{f:1,m
 `);
 const p = baca('rencana.py'), a = p.indexOf('OFF='), z = p.indexOf('Z=[(round('), Z = p.slice(a).replace(/^OFF=.*\r?\nZ=\[\r?\n/, '');
 if (a < 0 || z < 0) U.gagal('rencana.py puisi 07 berubah bentuk');
+const kamSenja = `def kam(c):
+    k,*q=c.split(',');x,y=map(int,q or ('960','580'))
+    return {
+      'I':([960,545,1.0,x,y,1.12],{}),'O':([x,y,1.12,960,545,1.0],{}),
+      'G':([900,y,1.04,1020,y,1.1],{}),'H':([1020,y,1.1,900,y,1.04],{}),
+      'WIDE':([960,540,1.0,960,535,1.04],{'drift':.4}),
+      'CU':([x,y-40,1.34,x,y-50,1.5],{'drift':.5}),
+      'ECU':([x,y-50,1.68,x,y-55,1.88],{'drift':.4}),
+      'OTS':([x-90,y-10,1.55,x+40,y-20,1.68],{'drift':.4}),
+      'LOW':([x,y+70,1.22,x,y-40,1.32],{}),
+      'HIGH':([x,y-90,1.28,x,y+20,1.18],{}),
+      'DUTCH':([x,y,1.24,x+18,y-10,1.34],{'rot0':-4.2,'rot1':4.2}),
+      'TILT_UP':([x,y+110,1.3,x,y-90,1.3],{}),
+      'TILT_DOWN':([x,y-90,1.3,x,y+110,1.3],{}),
+      'PULL':([x,y,1.42,960,540,1.02],{'ease':'keluar'}),
+      'PUSH':([960,540,1.02,x,y,1.36],{'ease':'masuk'}),
+      'TRACK':([x-110,y,1.14,x+110,y,1.14],{'orb':[-.35,.35]}),
+      'DRIFT':([x,y,1.1,x+12,y-8,1.18],{'drift':1.2}),
+      'ORBIT':([x,y,1.18,x,y,1.22],{'orb':[-.85,.85]}),
+      'DOLLY':([x,y,1.16,x,y,1.16],{'dolly':[-.65,.65]}),
+    }[k]
+`;
+const zLine = sj
+  ? "Z=[(z[0],z[1],kam(z[2]) if isinstance(z[2],str) else (z[2],{}),*z[3:]) for z in Z]\nZ=[(round(z[0]+(OFF if n else 0),2),)+z[1:] for n,z in enumerate(Z)]"
+  : "Z=[(round(z[0]+(OFF if n else 0),2),)+z[1:] for n,z in enumerate(Z)]";
+const pOut = sj
+  ? p.slice(z).replace(/^END=.*$/m, 'END=60.0').replace(/^Z=\[\(round\(.*$/m, zLine).replace('json.dumps([z[0],z[1],{},z[2],', 'json.dumps([z[0],z[1],z[2][1],z[2][0],')
+  : p.slice(z).replace(/^END=.*$/m, 'END=60.0');
 tulis('rencana.py', p.slice(0, a).replace(/# OFF.*\r?\n$/, '') + `# OFF = jeda pembuka (detik); samakan dengan "geser" di video.json. Waktu di Z memakai waktu rekaman asli (belum digeser).
 OFF=0.6
 # TODO: isi satu baris per gambar sampai semua kata di kata.json terpakai, lalu set END (akhir video, sekitar 5 detik setelah kata terakhir).
-${sj ? p.match(/^P\.update\(.*$/m)[0] + '\n' : ''}Z=[
-(0,'contoh',[960,540,1.0,1000,540,1.12],'g',960,'${sj ? 'KI BB' : 'ML MR'}','T B','Kalimat pertama puisi / dengan kata *sorotan.*'),
+${sj ? p.match(/^P\.update\(.*$/m)[0] + '\n' + kamSenja : ''}Z=[
+(0,'contoh',${sj ? "'ORBIT,960,560'" : "[960,540,1.0,1000,540,1.12]"},'g',960,'${sj ? 'KI BB' : 'ML MR'}','T B','Kalimat pertama puisi / dengan kata *sorotan.*'),
 ]
-` + p.slice(z).replace(/^END=.*$/m, 'END=60.0'));
+` + pOut);
 const th = baca('thumb.js'), i = th.indexOf('const TH={'), j = th.indexOf('window.thumb=');
 tulis('thumb.js', th.slice(0, i) + `// Satu thumbnail per video. Contoh lengkap: puisi/07-*/thumb.js\nconst TH={\n${sj ? "async utuh(){await Promise.all(perlu('contoh').map(muat));TT=1.4;PR=.5;CM=[960,540,1.03];return adeganS('contoh')+ttl([['Judul',590,440,215,EM]],-4,590,400)}" : "utuh(){return full(P2)+ttl([['JUDUL',960,560,200,Y1]],'middle',-3,960,540)}"},\n};\n` + th.slice(j));
 tulis('video.json', JSON.stringify({ judul, gaya: sj ? 'senja' : 'warna', musik: '', rekaman: 'suara/rekaman.flac', campur: { musik: .66, ambang: .06, rasio: 2, geser: .6 }, video: [{ id: 'utuh', file: nama.slice(3) + '-utuh.mp4', potret: false, c0: 0, c1: 60, lim: null, suaraSampai: 55, audio: 'audio/utuh.wav' }], thumbnail: { utuh: 'thumbnail-utuh-landscape.jpg' } }, null, 2) + '\n');

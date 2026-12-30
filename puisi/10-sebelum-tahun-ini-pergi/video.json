@@ -1,0 +1,60 @@
+{
+  "judul": "Sebelum Tahun Ini Pergi",
+  "gaya": "senja",
+  "musik": "Rotasi 5: Fajar (sampel VSCO 2 CE, CC0)",
+  "rekaman": "suara/rekaman.flac",
+  "campur": {
+    "musik": 0.66,
+    "ambang": 0.06,
+    "rasio": 2,
+    "geser": 0.6
+  },
+  "video": [
+    {
+      "id": "c1",
+      "file": "cuplikan-1-orang-yang-tetap-tinggal.mp4",
+      "potret": true,
+      "c0": 100.2,
+      "c1": 143.9,
+      "lim": 143.9,
+      "suaraSampai": 143.5,
+      "audio": "audio/c1.m4a"
+    },
+    {
+      "id": "c2",
+      "file": "cuplikan-2-hitung-yang-masih-bisa-dipeluk.mp4",
+      "potret": true,
+      "c0": 143.9,
+      "c1": 184.0,
+      "lim": 184.0,
+      "suaraSampai": 183.6,
+      "audio": "audio/c2.m4a"
+    },
+    {
+      "id": "c3",
+      "file": "cuplikan-3-selamat-datang-tahun-baru.mp4",
+      "potret": true,
+      "c0": 218.05,
+      "c1": 274.0,
+      "lim": null,
+      "suaraSampai": 270.4,
+      "audio": "audio/c3.m4a"
+    },
+    {
+      "id": "utuh",
+      "file": "sebelum-tahun-ini-pergi-utuh.mp4",
+      "potret": false,
+      "c0": 0,
+      "c1": 274.0,
+      "lim": null,
+      "suaraSampai": 270.4,
+      "audio": "audio/utuh.m4a"
+    }
+  ],
+  "thumbnail": {
+    "c1": "thumbnail-cuplikan-1-portrait.jpg",
+    "c2": "thumbnail-cuplikan-2-portrait.jpg",
+    "c3": "thumbnail-cuplikan-3-portrait.jpg",
+    "utuh": "thumbnail-utuh-landscape.jpg"
+  }
+}
