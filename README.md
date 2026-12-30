@@ -60,7 +60,7 @@ Untuk puisi baru, buka folder ini di Claude Code dan kirim rekaman beserta naska
 |---|---|
 | `puisi/` | Satu folder per puisi: kode gambar, naskah, `video.json`, rekaman, audio final, thumbnail |
 | `musik/` | 7 piano sedih, 5 backsound rotasi, 3 pilihan awal |
-| `gaya/` | Mesin gaya Senja: kuas cat air, tokoh, latar, kamera |
+| `gaya/` | Mesin kedua gaya: kuas cat air, tokoh, latar, ekspresi, kamera |
 | `alat/` | Program render, thumbnail, campur suara, dan penyusun musik |
 | `panduan/` | Aturan gaya, alur kerja, musik, dan riwayat |
 | `font/` | Lemonada (lisensi OFL) |

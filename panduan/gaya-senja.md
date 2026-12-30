@@ -57,6 +57,8 @@ Contoh lengkap: `puisi/08-*/` (4:41) dan `puisi/09-*/` (10:28, 177 adegan).
 
 ## Angle & Gerakan Kamera Sinematik (Upgrade)
 
+**Puisi 12 ke atas:** baca `kamera.md` untuk 8 angle, 6 gerakan baru, dan aturan variasinya. Tabel di bawah tetap berlaku; `kam()` kini ada di `alat/kamera.py`.
+
 `mesin.js` mendukung opsi kamera opsional di elemen ke-3 `SHOTS` (`SHOTS[i][2]`): `{rot0, rot1, drift, orb:[a,b], dolly:[a,b], ease}`. Bila kosong (`{}`), perilaku identik 100% dengan puisi 08–11.
 
 | Kode `kam()` | Efek & Kapan Dipakai |
