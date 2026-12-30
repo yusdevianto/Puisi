@@ -9,7 +9,7 @@ D=os.path.dirname(os.path.abspath(__file__));AKAR=os.path.dirname(D);sys.path.in
 for _s in(sys.stdout,sys.stderr):
     try:_s.reconfigure(encoding='utf-8')
     except Exception:pass
-import kamera
+import kamera,kedalaman
 from emosi import EMOSI,EKSPRESI,GERAK,LAMA_GERAK,baca_emosi,sfx_dari_kata,polos
 SFX=json.load(open(os.path.join(AKAR,'sfx','daftar.json'),encoding='utf-8'))
 DEKAT=kamera.DEKAT
@@ -122,6 +122,7 @@ def susun(x):
         else:
             c=[q for q in EMOSI[g['emosi']]['transisi']+[UM[m%len(UM)]] if q!=tl];g['tr']=R.choice(c)
         tl=g['tr']
+    kedalaman.pasang_depan(G,puncak)
     # SFX
     pasang_sfx(G,puncak,K)
     # caption
@@ -130,7 +131,7 @@ def susun(x):
         cap,c=teks_caption([(k[0],k[1]) for k in K[g['i']:g['j']]],g['ip'])
         dek=g['kam'].split(',')[0] in DEKAT;pos='' if not c else (('BB' if m%2 else 'A') if sj else 'B' if m%2 else 'T') if dek and c==1 else ('A BB' if sj else 'T B') if dek else (S1[m%6] if c==1 else S2[m%3])
         pt='' if not c else 'T B' if c==2 else 'TB'[m%2]
-        A=dict(emosi=g['emosi'],kuat=round(g['kuat'],2),raut=g['raut'],gerak=g['gerak'],sfx=g['sfx'],gambar='')
+        A=dict(emosi=g['emosi'],kuat=round(g['kuat'],2),raut=g['raut'],gerak=g['gerak'],sfx=g['sfx'],depan=g['depan'],gambar='')
         B.append(repr((g['t'],g['nama'],g['kam'],g['tr'],960,pos,pt,cap,A))+',')
     mus=V.get('musik') or giliran();mus=mus if mus in MUSIK else giliran()
     a=src.index('\nPUNCAK=');z=src.index('\nZ=[\n');zz=src.index('\n]\n',z)
@@ -231,7 +232,7 @@ def periksa(d,Z,PUNCAK,MUSIK_,OFF,END,K):
                 lat=SFX[nm]['jenis']=='latar';X.append(dict(nama=nm,t=round(t0 if lat else max(0,waktu_sfx(q,t0,t1,kata)),2),vol=v,latar=lat))
             except LookupError as x:S.append(f"'{z[1]}': SFX {q}: kata '{x}' tidak ada di gambar ini")
             except ValueError:S.append(f"'{z[1]}': penulisan SFX salah: {q}")
-        O.append(dict(t0=round(t0,2),t1=round(t1,2),adegan=z[1],emosi=e,kuat=a.get('kuat',.3),raut=r,gerak=g,kamera=z[2] if isinstance(z[2],str) else '',transisi=z[3],puncak=z[1] in PUNCAK,sfx=X,teks=z[7]))
+        O.append(dict(t0=round(t0,2),t1=round(t1,2),adegan=z[1],emosi=e,kuat=a.get('kuat',.3),raut=r,gerak=g,kamera=z[2] if isinstance(z[2],str) else '',transisi=z[3],cahaya=kedalaman.cahaya(z) or [],depan=a.get('depan',TANPA),puncak=z[1] in PUNCAK,sfx=X,teks=z[7]))
     if MUSIK_ not in MUSIK:S.append(f"MUSIK '{MUSIK_}' tidak dikenal. Pilihan: {', '.join(MUSIK)}")
     if penuh:
         B=[o for o in O if o['raut']!=TANPA];m=len(B);A=len({o['raut'] for o in B});p=min(10,max(2,m//2))
@@ -245,7 +246,7 @@ def periksa(d,Z,PUNCAK,MUSIK_,OFF,END,K):
         for g in jenis&set(LAMA_GERAK):
             c=sum(o['gerak']==g for o in J)
             if c>2:S.append(f'gerak siap pakai {g} dipakai {c} kali, paling banyak 2 (susun sendiri dengan babak)')
-        S+=periksa_sfx(O)
+        S+=periksa_sfx(O)+kedalaman.periksa(O)
     return S,C,O
 def periksa_sfx(O):
     S=[];E=sorted(((q['t'],q['nama'],o) for o in O for q in o['sfx'] if not q['latar']),key=lambda e:e[:2]);dur=O[-1]['t1']
@@ -296,6 +297,7 @@ def status(x):
         for o in A['gambar']:U.setdefault(o['adegan'],o)
         kos=[k for k in U if k not in H];baris(not kos,f'adegan digambar: {len(U)-len(kos)} dari {len(U)}'+(' (belum: '+', '.join(kos[:10])+(' ...' if len(kos)>10 else '')+')' if kos else ''),'gambar adegan yang belum ada di d1.js dan seterusnya')
         beda=[f"{k}: arahan {q} '{o[q]}' tidak ada di kodenya" for k,o in U.items() if k in H for q in('raut','gerak') if o[q] not in(TANPA,'diam') and not re.search(r'\b'+o[q]+r'\b',H[k]) and not (q=='raut' and o['gerak'] in LAMA_GERAK)]
+        beda+=[f"{k}: arahan depan '{o['depan']}' belum digambar ({kedalaman.DEPAN[o['depan']]})" for k,o in U.items() if k in H and o.get('depan',TANPA)!=TANPA and not re.search(kedalaman.DEPAN[o['depan']]+r'|\bDEPAN\b|diSudut',H[k])]
         baris(not beda,'gambar sesuai arahan'+(':\n       '+'\n       '.join(beda[:12]) if beda else ''),'samakan adegan dengan arahannya, atau ubah arahannya di rencana.py')
     for f,t in(('musik.wav','musik'),('sfx.wav','SFX')):
         ok=ada(f) and (not ada('arahan.json') or os.path.getmtime(os.path.join(d,f))>=os.path.getmtime(os.path.join(d,'arahan.json')));baris(ok,t,f'npm run sutradara -- {no} suara')

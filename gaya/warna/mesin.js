@@ -5,7 +5,11 @@ let PORT=0,KM={rot:0,orb:0,dl:0,f:null,bu:0};
 // kedalaman bidang: f = yang tajam (0 latar d<.45, 1 tokoh, 2 depan d>=.9), bu = kuat buramnya. Hanya untuk kode kamera berfokus.
 let _kb=0;const buramD=d=>{const f=KM.f,b=KM.bu;return f==null?0:b*(d>=.9?Math.min(1,2-f):d>=.45?Math.max(f-1,(1-f)*.7,0):.35*Math.min(1,f)+.65*Math.max(0,f-1))};
 const kabur=(s,b,by=b)=>{if(b<.4&&by<.4)return s;const i='kb'+(_kb++%99);return`<filter id="${i}" x="-960" y="-1080" width="3840" height="3240" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${b.toFixed(2)} ${by.toFixed(2)}"/></filter><g filter="url(#${i})">${s}</g>`};
-const pl=(s,d)=>kabur(plT(s,d),buramD(d));
+// cahaya mengikuti emosi (opsi 'cahaya' di SHOTS, alat di kedalaman.js): latar digelapkan atau diterangi sebelum lapisan tokoh pertama. Tanpa opsi itu tidak ada yang berubah.
+let CHY=null,PXP=960;
+const pl=(s,d)=>{let a='';if(CHY){if(!CHY.b&&d>=.45){CHY.b=1;if(CHY.isi[0])a=plT(CHY.isi[0],.72)}if(d>=.9&&CHY.isi[1])s=jauhkan(s,CHY.isi[1][1],CHY.isi[1][0])}return a+kabur(plT(s,d),d===1.21?(PORT?6:9):buramD(d))};
+// letak benda depan (d 1.21): di potret dipindah ke tepi yang terlihat dan diperkecil; tinggi = tirai atau kusen, tetap setinggi layar
+const sudutLayar=(sisi,atas,z=1,tinggi=0)=>{const ay=1.6*sin(TT*.8+sisi),ex=sisi<0?0:1920,ey=atas?0:1080;if(!PORT)return`translate(${(ex+sisi*-ay*3).toFixed(1)} ${ey}) scale(${z}) rotate(${(ay*.35).toFixed(3)}) translate(${-ex} ${-ey})`;const k=1.3075,q=1+(CM[2]-1)*k,x=960+(PXP-960)*k,X=((sisi<0?660:1260)-1920+PXP)/q+x,Y=((atas?84:1164)-540)/q+540+(CM[1]-540)*k;return`translate(${X.toFixed(1)} ${Y.toFixed(1)}) scale(${(z*(tinggi?.28:.5)).toFixed(3)} ${(z*(tinggi?1.05:.5)).toFixed(3)}) rotate(${(ay*.35).toFixed(3)}) translate(${-ex} ${-ey})`};
 const plT=(s,d)=>{const k=.4+.75*d,dk=KM.dl?KM.dl*(.72-d)*1.35:0,ox=KM.orb?(0.72-d)*KM.orb*140:0,oy=KM.orb?Math.abs(KM.orb)*(0.72-d)*16:0,z=Math.max(1.001,1+(CM[2]-1)*k+dk),x=960+(CM[0]-960)*k+ox,y=540+(CM[1]-540)*k+oy,rt=KM.rot?` rotate(${(KM.rot*(.55+.45*Math.min(1,d))).toFixed(3)})`:'';return`<g transform="translate(960 540)${rt} scale(${z.toFixed(5)}) translate(${(-x).toFixed(3)} ${(-y).toFixed(3)})">${s}</g>`};
 // potong: [[bagian waktu, x, y, zoom], ...] = beberapa jarak dalam satu gambar, tanpa ganti adegan
 const potongan=(o,cm)=>{if(!o||!o.potong)return cm;let q=o.potong[0];for(const p of o.potong)if(PR>=p[0])q=p;const[,x,y,z]=q;return[x,y,z,x,y,z*1.05]};
@@ -15,7 +19,7 @@ function shot(i,t){const[a,n,o,cm,tr,px]=SHOTS[i],b=SHOTS[i+1][0],d0=TRD[tr]/2;T
  const orb=o&&o.orb?(o.orb[0]+(o.orb[1]-o.orb[0])*e):0;
  const dl=o&&o.dolly?(o.dolly[0]+(o.dolly[1]-o.dolly[0])*e):0;
  const ext=rot||orb||dl?Math.abs(rot)*.022+Math.abs(orb)*.06+Math.abs(dl)*.14:0;
- if(PORT){const ox=(px||960)+(x1-x0)*.16*(e-.5);x=ox;z=1+(z-1)*(o&&o.pot||.38);y=540+(y-540)*(o&&o.pot||.3)}z=Math.max(z+ext,1.02);CM=[x,y,z];sd=7+i;CX=1;KM={rot:PORT?rot*.6:rot,orb:PORT?orb*.65:orb,dl,f:o&&o.fokus?o.fokus[0]+(o.fokus[1]-o.fokus[0])*ss(.3,.62,PR):null,bu:o&&o.buram||13};let s=S[n](o||{});if(PORT)s=g(s,`translate(${(960-(px||960)).toFixed(1)} 0)`);
+ if(PORT){const ox=(px||960)+(x1-x0)*.16*(e-.5);x=ox;z=1+(z-1)*(o&&o.pot||.38);y=540+(y-540)*(o&&o.pot||.3)}z=Math.max(z+ext,1.02);CM=[x,y,z];sd=7+i;CX=1;KM={rot:PORT?rot*.6:rot,orb:PORT?orb*.65:orb,dl,f:o&&o.fokus?o.fokus[0]+(o.fokus[1]-o.fokus[0])*ss(.3,.62,PR):null,bu:o&&o.buram||13};PXP=px||960;const ch=o&&o.cahaya;CHY=ch?{b:0,isi:CAHAYA[ch[0]](ch[1],ch[2],ch[3])}:null;let s=S[n](o||{});if(CHY){const h=CHY;CHY=null;if(!h.b&&h.isi[0])s+=plT(h.isi[0],.72);s+=plT(h.isi[2],.72)}if(PORT)s=g(s,`translate(${(960-(px||960)).toFixed(1)} 0)`);
  if(s.includes('clipPath'))s=s.replace(/id="([\w]+)"/g,`id="$1_${i}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${i})`);return s}
 const cloudEdge=(w,h,q)=>{let y=h*1.15-q*h*1.35,d=`M-50 ${h+80}V${y}`;const n=9,st=(w+100)/n;for(let i=0;i<n;i++)d+=`A${st*.56} ${st*.56} 0 0 1 ${-50+(i+1)*st} ${y+(i%2?0:18)}`;return d+`V${h+80}Z`};
 // s = sapuan cepat (kamera menyapu ke adegan berikutnya), t = menembus jendela (pakai setelah kamera TEMBUS)

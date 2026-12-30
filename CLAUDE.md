@@ -9,12 +9,13 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik. Untuk gaya Senja baca juga `panduan/gaya-senja.md`
 2. `panduan/ekspresi-gerak.md`: ekspresi wajah dan gerak tokoh untuk kedua gaya, wajib dipakai supaya video tidak monoton
 3. `panduan/kamera.md`: 8 angle, 6 gerakan kamera, dan aturan variasinya untuk kedua gaya, wajib dipakai
-4. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
-5. `panduan/sutradara.md`: mesin sutradara, satu pengatur untuk emosi, gambar, ekspresi, gerak, kamera, musik, dan SFX
-6. `panduan/sfx.md`: daftar SFX dan aturan memakainya
-7. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
-8. `panduan/musik.md`: daftar musik, lisensi, dan giliran
-9. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
+4. `panduan/kedalaman.md`: benda di depan kamera, cahaya mengikuti emosi, udara dan jarak, wajib dipakai
+5. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
+6. `panduan/sutradara.md`: mesin sutradara, satu pengatur untuk emosi, gambar, ekspresi, gerak, kamera, musik, dan SFX
+7. `panduan/sfx.md`: daftar SFX dan aturan memakainya
+8. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
+9. `panduan/musik.md`: daftar musik, lisensi, dan giliran
+10. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
 
 ## Aturan yang paling sering terlupa
 
@@ -24,6 +25,7 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 - **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
 - **Ekspresi dan gerak harus beragam**: minimal 10 ekspresi dan 5 jenis gerak per puisi, dan minimal sepertiga gambar bertokoh memakai gerak berurutan.
 - **Angle dan gerakan kamera harus beragam**: kode yang sama tidak berturut-turut, minimal 6 angle dan 4 gerakan per puisi, kalimat terkuat selalu gambar dekat. Angle digambar di adegannya, bukan hanya zoom.
+- **Kedalaman dan cahaya:** benda depan di 10% sampai 35% gambar, cahaya mengikuti `emosi`, wajah tidak pernah gelap atau tertutup.
 - **Puisi baru selalu lewat mesin sutradara** (`npm run sutradara -- 12 susun`). Hasilnya rancangan: betulkan seperti sutradara, jangan dipakai mentah.
 - **SFX wajib ada, sedikit tetapi tepat**: hanya bunyi yang tampak atau disebut, kiasan tidak dibunyikan harfiah, dan **samar** di belakang suara puisi dan musik (`campur.sfx` 0,6, jangan dinaikkan tanpa diminta). Hanya dari `sfx/` (bebas hak cipta).
 - Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.

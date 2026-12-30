@@ -27,6 +27,7 @@ Puisi 01 sampai 03 memakai bentuk lama tanpa `rencana.py`. Untuk puisi baru, sel
 - `tg(o)` memberi letak tangan supaya benda pas di genggaman.
 - Puisi 12 ke atas juga memuat `gaya/warna/hidup.js` (Senja: `gaya/senja/hidup.js`): 16 ekspresi, `gerak`, `babak`, `jalan`, `lari`, `berpelukan`. Lihat `ekspresi-gerak.md`.
 - Puisi 12 ke atas juga memuat `gaya/warna/kamera.js` (Senja: `gaya/senja/kamera.js`): alat angle seperti `gedungMiring`, `celahPintu`, `fotoTangan`, `genangan`, `gulir`. Lihat `kamera.md`.
+- Puisi 12 ke atas juga memuat `kedalaman.js` di gaya masing-masing: benda depan, cahaya, dan kabut. Lihat `kedalaman.md`.
 - Tokoh baru: tambah warna pakaian dan bentuk rambut di `alat.js` (`fig`, `headR`), serta rambut tampak depan di `RD`.
 - Lapisan Senja boleh punya `ada(t)`: hanya tampil bila hasilnya benar. Dipakai untuk memutar gambar antara.
 - Angka acak pakai `R()` dengan `sd=...` di awal, **jangan `Math.random()` atau `Date`**, supaya setiap gambar selalu sama.
