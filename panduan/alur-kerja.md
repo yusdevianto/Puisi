@@ -33,6 +33,8 @@ Isi `Z` di `rencana.py`, satu baris per gambar:
 
 Jalankan `python puisi/10-judul-puisi/rencana.py`. Skrip menulis `urut.js` dan `lines.js`, lalu mencetak jumlah gambar serta durasi terpanjang (harus 7 atau kurang).
 
+Sebelum menggambar, beri tiap baris satu emosi dan satu gerak dari `ekspresi-gerak.md`, lalu cek jumlah minimalnya.
+
 ## 4. Gambar adegan
 
 Tulis adegan di `d1.js`, `d2.js`, dan seterusnya (daftarkan di `a.html` dan `t.html`). Lihat satu per satu:

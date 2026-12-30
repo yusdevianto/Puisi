@@ -7,10 +7,11 @@ Repo ini membuat video ilustrasi dari rekaman pembacaan puisi. Pemiliknya menuli
 Sebelum mengerjakan puisi baru, baca berurutan:
 
 1. `panduan/gaya.md`: aturan gambar, caption, kamera, musik, dan thumbnail yang sudah disetujui pemilik. Untuk gaya Senja baca juga `panduan/gaya-senja.md`
-2. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
-3. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
-4. `panduan/musik.md`: daftar musik, lisensi, dan giliran
-5. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
+2. `panduan/ekspresi-gerak.md`: ekspresi wajah dan gerak tokoh untuk kedua gaya, wajib dipakai supaya video tidak monoton
+3. `panduan/alur-kerja.md`: langkah dari rekaman sampai video jadi
+4. `panduan/mesin.md`: cara kerja kode dan pelajaran teknis
+5. `panduan/musik.md`: daftar musik, lisensi, dan giliran
+6. `panduan/riwayat.md`: puisi yang sudah jadi, tokoh yang sudah dipakai, giliran musik berikutnya
 
 ## Aturan yang paling sering terlupa
 
@@ -18,6 +19,7 @@ Sebelum mengerjakan puisi baru, baca berurutan:
 - **Jangan ada judul** di atas video dan jangan ada kartu judul pembuka.
 - Gambar berganti setelah kalimat selesai, **maksimal 7 detik**, dan isinya pas dengan kalimat yang dibacakan.
 - **Setiap puisi memakai adegan dan tokoh baru.** Jangan memakai ulang adegan puisi lain; gaya dan warnanya tetap sama.
+- **Ekspresi dan gerak harus beragam**: minimal 10 ekspresi dan 5 jenis gerak per puisi, dan minimal sepertiga gambar bertokoh memakai gerak berurutan.
 - Musik **berganti di tiap puisi**, bebas hak cipta, tidak berganti di tengah video.
 - Thumbnail dibuat sekaligus dengan videonya: satu untuk tiap video.
 - Kirim tiap video begitu jadi, jangan ditahan sampai semuanya selesai.
